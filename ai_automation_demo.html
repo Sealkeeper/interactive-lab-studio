@@ -3,57 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dify / Ollama 显存方案测算 & 飞书多群自动转发在线演示</title>
+  <title>Dify / Ollama 显存方案测算 · 飞书转发演示 · AI 代码网站部署上线报价</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230284c7'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='34' fill='white'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
   <style>
-    :root { --bg:#08101e; --panel:#101b30; --panel2:#152440; --border:#25385b; --text:#f8fafc; --muted:#94a3b8; --blue:#38bdf8; --green:#34d399; --amber:#fbbf24; --red:#fb7185; }
+    :root { --bg:#08101e; --panel:#101b30; --panel2:#152440; --border:#25385b; --text:#f8fafc; --muted:#94a3b8; --blue:#38bdf8; --green:#34d399; --amber:#fbbf24; --red:#fb7185; --purple:#a78bfa; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; background:radial-gradient(circle at top left,#12294d 0%,var(--bg) 48%); color:var(--text); line-height:1.6; }
+    body { font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; background:radial-gradient(circle at top left,#12294d 0%,var(--bg) 48%); color:var(--text); line-height:1.6; overflow-x:hidden; }
     header { padding:16px 24px; border-bottom:1px solid var(--border); background:rgba(16,27,48,0.92); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
     .back { color:var(--blue); text-decoration:none; font-weight:800; font-size:13.5px; }
-    .wrap { max-width:1180px; margin:24px auto 44px; padding:0 20px; display:flex; flex-direction:column; gap:22px; }
+    .nav-pills { display:flex; gap:8px; flex-wrap:wrap; }
+    .nav-pill { color:#cbd5e1; text-decoration:none; font-size:12.5px; font-weight:700; padding:4px 10px; border-radius:999px; border:1px solid var(--border); background:#0c172b; }
+    .nav-pill:hover { border-color:var(--blue); color:var(--blue); }
+    .wrap { max-width:1180px; margin:24px auto 48px; padding:0 18px; display:flex; flex-direction:column; gap:22px; }
     .hero { text-align:center; }
-    .hero h1 { font-size:clamp(24px,3.6vw,38px); font-weight:900; margin-bottom:8px; }
+    .hero h1 { font-size:clamp(22px,3.4vw,36px); font-weight:900; margin-bottom:8px; }
     .hero p { color:var(--muted); font-size:14.5px; }
-    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
-    @media (max-width:900px) { .grid2 { grid-template-columns:1fr; } }
-    .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:20px; }
-    .card h2 { font-size:18px; font-weight:900; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
-    .badge { font-size:11.5px; padding:3px 10px; border-radius:999px; background:rgba(52,211,153,0.16); color:var(--green); border:1px solid rgba(52,211,153,0.4); }
-    .field { margin-bottom:12px; }
+    .grid2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; align-items:start; }
+    @media (max-width:900px) { .grid2 { grid-template-columns:minmax(0,1fr); } }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:20px; min-width:0; }
+    .card.deploy-accent { border-color:rgba(167,139,250,0.48); background:linear-gradient(155deg,#131b36,#101b30); }
+    .card h2 { font-size:18px; font-weight:900; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+    .badge { font-size:11.5px; padding:3px 10px; border-radius:999px; background:rgba(52,211,153,0.16); color:var(--green); border:1px solid rgba(52,211,153,0.4); white-space:nowrap; }
+    .badge.purple { background:rgba(167,139,250,0.18); color:var(--purple); border-color:rgba(167,139,250,0.45); }
+    .field { margin-bottom:12px; min-width:0; }
     .field label { display:block; font-size:12.5px; color:var(--muted); font-weight:700; margin-bottom:5px; }
-    .input, select, textarea { width:100%; background:#0a1324; border:1px solid var(--border); color:var(--text); padding:10px 12px; border-radius:9px; font-size:13.5px; outline:none; font-family:inherit; }
+    .input, select, textarea { width:100%; max-width:100%; background:#0a1324; border:1px solid var(--border); color:var(--text); padding:10px 12px; border-radius:9px; font-size:13.5px; outline:none; font-family:inherit; }
     .input:focus, select:focus, textarea:focus { border-color:var(--blue); }
-    .btn { padding:9px 15px; border-radius:9px; border:1px solid var(--border); background:var(--panel2); color:#fff; font-size:13px; font-weight:800; cursor:pointer; }
+    .btn { padding:10px 15px; border-radius:9px; border:1px solid var(--border); background:var(--panel2); color:#fff; font-size:13px; font-weight:800; cursor:pointer; }
     .btn.primary { background:#0284c7; border-color:#0284c7; }
     .btn.green { background:#059669; border-color:#059669; }
+    .btn.purple { background:#7c3aed; border-color:#7c3aed; }
     .preset-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
     .chip { padding:5px 11px; border-radius:999px; border:1px solid var(--border); background:#0c172b; color:#cbd5e1; font-size:12px; font-weight:700; cursor:pointer; }
     .chip:hover { border-color:var(--blue); color:var(--blue); }
     .feishu-card { background:#ffffff; color:#1f2329; border-radius:10px; overflow:hidden; box-shadow:0 12px 30px rgba(0,0,0,0.35); margin-top:12px; }
     .fc-head { padding:10px 14px; color:#fff; font-weight:800; font-size:14px; }
-    .fc-body { padding:13px 14px; font-size:13px; line-height:1.6; }
+    .fc-body { padding:13px 14px; font-size:13px; line-height:1.6; word-break:break-word; }
     .fc-foot { padding:8px 14px; border-top:1px solid #e5e7eb; font-size:11.5px; color:#646a73; background:#f8fafc; }
     .result-box { background:#0a1324; border:1px solid var(--border); border-radius:12px; padding:15px; display:flex; flex-direction:column; gap:10px; }
     .price-tag { font-size:28px; font-weight:900; color:var(--green); }
-    .row-kv { display:flex; justify-content:space-between; border-bottom:1px dashed #243656; padding-bottom:6px; font-size:13.5px; }
-    pre { background:#070d19; border:1px solid var(--border); border-radius:8px; padding:10px; font-size:11.5px; color:#7dd3fc; overflow-x:auto; margin-top:10px; }
+    .row-kv { display:flex; justify-content:space-between; gap:12px; border-bottom:1px dashed #243656; padding-bottom:6px; font-size:13.5px; }
+    pre { background:#070d19; border:1px solid var(--border); border-radius:8px; padding:10px; font-size:11.5px; color:#7dd3fc; overflow-x:auto; margin-top:10px; max-width:100%; }
+    .inline-2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
+    @media (max-width:560px) { .inline-2 { grid-template-columns:minmax(0,1fr); } }
+    .check-pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .check-pill { font-size:12px; padding:4px 10px; border-radius:8px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.3); color:#bae6fd; }
   </style>
 </head>
 <body>
   <header>
     <a class="back" href="./index.html">← 返回成品演示大厅</a>
-    <div style="font-size:13px;color:var(--muted);">闲鱼官方担保直达账号：<b style="color:#fff;">xy310866988251</b>（先验收再收货）</div>
+    <div class="nav-pills">
+      <a class="nav-pill" href="#feishu-panel">飞书转发演示</a>
+      <a class="nav-pill" href="#dify-panel">Dify/Ollama 显存测算</a>
+      <a class="nav-pill" href="#vibe-deploy">AI 代码上线 + HTTPS 报价</a>
+    </div>
+    <div style="font-size:13px;color:var(--muted);">闲鱼担保直达：<b style="color:#fff;">xy310866988251</b>（先验收再收货）</div>
   </header>
 
   <div class="wrap">
     <div class="hero">
-      <h1>Dify / Ollama 私有部署测算 &amp; 飞书多群自动转发实操演示</h1>
-      <p>所有功能均为自有零依赖源码直接落地交付，您可以先在下方实时测试转发规则与显卡/服务器匹配方案</p>
+      <h1>AI 自动化落地与网站上线 · 透明报价与交互演示台</h1>
+      <p>覆盖闲鱼高口碑刚需：飞书多群自动转发、Dify / Ollama / RAGFlow 私有部署、以及 Cursor / Lovable / Next.js 代码公网 HTTPS 一键上线</p>
     </div>
 
     <div class="grid2">
       <!-- Left: Feishu Multi-Group Relay Simulator -->
-      <div class="card">
+      <div class="card" id="feishu-panel">
         <h2>⚡ 飞书机器人多群转发 &amp; 关键词过滤器 <span class="badge">实测可交互</span></h2>
         <div class="preset-row">
           <button class="chip" data-msg="SKU-102 直播间净利率跌至 6.4%，触发亏损红线告警，请运营立即调价！">预设 1：电商亏损告警</button>
@@ -64,7 +80,7 @@
           <label>模拟上游群聊消息内容</label>
           <textarea id="msgInput" rows="2">SKU-102 直播间净利率跌至 6.4%，触发亏损红线告警，请运营立即调价！</textarea>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="inline-2">
           <div class="field"><label>命中关键词（逗号分隔）</label><input class="input" id="kwInput" value="亏损,报错,紧急,大单" /></div>
           <div class="field"><label>屏蔽排除词（正则）</label><input class="input" id="exInput" value="测试|水群" /></div>
         </div>
@@ -76,7 +92,7 @@
       </div>
 
       <!-- Right: Dify / Ollama / RAGFlow Hardware & Quote Configurator -->
-      <div class="card">
+      <div class="card" id="dify-panel">
         <h2>🖥 Dify / Ollama / RAGFlow 硬件与报价测算 <span class="badge">防踩坑自测</span></h2>
         <div class="field">
           <label>选择您的现有设备或云服务器配置</label>
@@ -98,7 +114,49 @@
           </select>
         </div>
         <div class="result-box" id="hwResult"></div>
-        <button class="btn green" id="btnCopyOrder" style="width:100%;margin-top:12px;">📋 复制我的配置清单（发闲鱼 xy310866988251 10分钟报一口价）</button>
+        <button class="btn green" id="btnCopyOrder" style="width:100%;margin-top:12px;">📋 复制 AI 部署清单（发闲鱼 xy310866988251 10分钟报一口价）</button>
+      </div>
+    </div>
+
+    <!-- Bottom Full-Width: AI-Coded Website Deployment + Domain HTTPS Estimator -->
+    <div class="card deploy-accent" id="vibe-deploy">
+      <h2>🚀 AI 写好代码网站部署上线 + 域名 HTTPS 一键测算 <span class="badge purple">15分钟极速上线 · 手机绿锁验收</span></h2>
+      <div class="grid2">
+        <div>
+          <div class="field">
+            <label>1. 您的项目类型（支持 Cursor / Lovable / Bolt / v0 / 本地项目）</label>
+            <select id="deployStack">
+              <option value="static">纯前端单页 / 官网 / 工具站（HTML / React / Vue / Vite）</option>
+              <option value="fullstack">全栈单服务上线（Next.js / Nuxt / Node.js / FastAPI / Flask）</option>
+              <option value="db_stack">前后端分离 + 数据库/登录/支付（PostgreSQL / MySQL / Redis / Docker）</option>
+              <option value="rescue">已部署但报错救火（白屏 / 502 / 跨域 CORS / HTTPS 证书过期）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>2. 您当前的服务器与域名状态</label>
+            <select id="deployInfra">
+              <option value="has_vps">已有云服务器 + 域名（直接配 Caddy 自动续期 HTTPS + 守护进程）</option>
+              <option value="zero_cost">暂无服务器，希望 0 成本托管（Cloudflare Pages / Vercel + 绑定域名）</option>
+              <option value="need_buy">纯小白暂无服务器，需要协助挑选免备案/低成本服务器并全包部署</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>3. 预览您的目标域名（自动生成生产级 Caddy HTTPS 配置）</label>
+            <input class="input" id="deployDomain" value="app.yourdomain.com" />
+          </div>
+          <div class="check-pills">
+            <span class="check-pill">✓ 自动 Let's Encrypt 绿锁证书</span>
+            <span class="check-pill">✓ HTTP 强制 301 跳 HTTPS</span>
+            <span class="check-pill">✓ 断电重启自动拉起服务</span>
+            <span class="check-pill">✓ 手机 5G + 电脑双端验收</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="result-box" id="deployResult"></div>
+          <pre id="caddyPreview"></pre>
+          <button class="btn purple" id="btnCopyDeploy" style="width:100%;margin-top:12px;">📋 复制上线报价清单（发闲鱼 xy310866988251 当天带绿锁上线）</button>
+        </div>
       </div>
     </div>
   </div>
@@ -179,6 +237,40 @@
       `;
     }
 
+    const DEPLOY_STACK = {
+      static: { name: "纯前端 / 静态官网上线", price: "¥39 ~ ¥79", eta: "15 ~ 25 分钟", port: "STATIC", desc: "打包构建 dist + 自动配全球 CDN 或 Caddy HTTPS + SPA 路由刷新防 404" },
+      fullstack: { name: "全栈单服务部署（Next/Node/Python）", price: "¥99 ~ ¥199", eta: "30 ~ 45 分钟", port: "3000", desc: "PM2/Docker 守护进程 + Caddy 反向代理自动 HTTPS + 端口安全组加固" },
+      db_stack: { name: "全栈 + 数据库/支付/登录完整上线", price: "¥249 ~ ¥499", eta: "1 ~ 2 小时", port: "8000", desc: "Docker Compose 编排 + PostgreSQL/MySQL 持久化 + 环境变量隔离 + 每日定时备份" },
+      rescue: { name: "线上白屏 / 502 / CORS / 证书急修", price: "¥49 ~ ¥149", eta: "15 ~ 30 分钟", port: "3000", desc: "定位日志报错 + 修复反向代理头/跨域策略 + 重新签发自动续期 SSL 证书" }
+    };
+    const DEPLOY_INFRA = {
+      has_vps: "已有云服务器 + 域名（Caddy 自动 HTTPS）",
+      zero_cost: "0 成本云端托管（Cloudflare Pages / Vercel）",
+      need_buy: "协助选型免备案/低成本服务器 + 全程代部署"
+    };
+
+    function updateDeploy() {
+      const s = DEPLOY_STACK[document.getElementById("deployStack").value];
+      const infraKey = document.getElementById("deployInfra").value;
+      const domain = (document.getElementById("deployDomain").value.trim() || "app.yourdomain.com").replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+
+      document.getElementById("deployResult").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:13px;color:var(--muted);">透明一口价区间</span>
+          <span class="price-tag" style="color:var(--purple);">${s.price}</span>
+        </div>
+        <div class="row-kv"><span>交付类型</span><b>${s.name}</b></div>
+        <div class="row-kv"><span>基础设施方案</span><b style="color:var(--blue);text-align:right;max-width:65%;">${DEPLOY_INFRA[infraKey]}</b></div>
+        <div class="row-kv"><span>预计上线时间</span><b style="color:var(--amber);">${s.eta}</b></div>
+        <div style="font-size:12.5px;color:#cbd5e1;background:#122038;padding:10px;border-radius:8px;">🛠 包含交付：${s.desc}</div>
+      `;
+
+      const caddyConf = s.port === "STATIC"
+        ? `${domain} {\n  root * /var/www/app/dist\n  encode zstd gzip\n  try_files {path} /index.html\n  file_server\n}`
+        : `${domain} {\n  encode zstd gzip\n  reverse_proxy 127.0.0.1:${s.port}\n  header Strict-Transport-Security "max-age=31536000"\n}`;
+      document.getElementById("caddyPreview").textContent = `# 自动签发并续期 Let's Encrypt 绿锁 HTTPS 配置预览\n${caddyConf}`;
+    }
+
     document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
       document.getElementById("msgInput").value = c.dataset.msg;
       runRelay();
@@ -186,17 +278,32 @@
     document.getElementById("btnSimulateRelay").addEventListener("click", runRelay);
     document.getElementById("hwSelect").addEventListener("change", updateHw);
     document.getElementById("goalSelect").addEventListener("change", updateHw);
+    document.getElementById("deployStack").addEventListener("change", updateDeploy);
+    document.getElementById("deployInfra").addEventListener("change", updateDeploy);
+    document.getElementById("deployDomain").addEventListener("input", updateDeploy);
+
     document.getElementById("btnCopyOrder").addEventListener("click", (e) => {
       const hw = HW_MAP[document.getElementById("hwSelect").value];
       const goal = GOAL_MAP[document.getElementById("goalSelect").value];
       const text = `你好，我在你的在线演示页测算了方案：\n- 硬件/服务器：${hw.label}\n- 目标需求：${goal.name}（参考区间 ${goal.price}）\n请帮我看下什么时候可以安排部署？`;
       navigator.clipboard?.writeText(text);
       e.target.textContent = "✅ 已复制！去闲鱼搜 xy310866988251 粘贴发送即可";
-      setTimeout(() => { e.target.textContent = "📋 复制我的配置清单（发闲鱼 xy310866988251 10分钟报一口价）"; }, 2600);
+      setTimeout(() => { e.target.textContent = "📋 复制 AI 部署清单（发闲鱼 xy310866988251 10分钟报一口价）"; }, 2600);
+    });
+
+    document.getElementById("btnCopyDeploy").addEventListener("click", (e) => {
+      const s = DEPLOY_STACK[document.getElementById("deployStack").value];
+      const infra = DEPLOY_INFRA[document.getElementById("deployInfra").value];
+      const domain = document.getElementById("deployDomain").value.trim() || "待定";
+      const text = `你好，我有 AI 写好的代码需要部署上线：\n- 项目类型：${s.name}（参考区间 ${s.price}）\n- 服务器状态：${infra}\n- 目标域名：${domain}\n请问今天方便帮我上线配置 HTTPS 吗？`;
+      navigator.clipboard?.writeText(text);
+      e.target.textContent = "✅ 已复制！去闲鱼搜 xy310866988251 粘贴即可安排上线";
+      setTimeout(() => { e.target.textContent = "📋 复制上线报价清单（发闲鱼 xy310866988251 当天带绿锁上线）"; }, 2600);
     });
 
     runRelay();
     updateHw();
+    updateDeploy();
   </script>
 </body>
 </html>
