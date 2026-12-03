@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>交互式教学课件 & 自动化数据看板 · 在线体验中心</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      background: linear-gradient(155deg, #0b1220 0%, #172554 50%, #0f172a 100%);
+      color: #f8fafc; min-height: 100vh; padding: 42px 20px;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 40px; }
+    .pill {
+      display: inline-block; padding: 6px 16px; border-radius: 999px;
+      background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.45);
+      color: #38bdf8; font-size: 13px; font-weight: 700; margin-bottom: 16px;
+    }
+    h1 { font-size: 38px; font-weight: 900; line-height: 1.25; margin-bottom: 12px; }
+    .sub { color: #cbd5e1; font-size: 15.5px; max-width: 760px; margin: 0 auto; line-height: 1.65; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card {
+      background: rgba(30,41,59,0.88); border: 1px solid #334155; border-radius: 16px;
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: #38bdf8; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; }
+    .t-blue { background: rgba(56,189,248,0.18); color: #38bdf8; }
+    .t-pink { background: rgba(251,113,133,0.18); color: #fb7185; }
+    .t-amber { background: rgba(245,158,11,0.18); color: #fbbf24; }
+    .t-green { background: rgba(52,211,153,0.18); color: #34d399; }
+    .card h2 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 13.5px; color: #cbd5e1; line-height: 1.65; }
+    .feats { list-style: none; font-size: 12.5px; color: #94a3b8; display: flex; flex-direction: column; gap: 5px; }
+    .btn {
+      display: block; text-align: center; padding: 11px 14px; border-radius: 10px;
+      text-decoration: none; font-weight: 800; font-size: 14.5px; background: #0284c7; color: #fff;
+    }
+    .btn:hover { filter: brightness(1.12); }
+    .btn.pink { background: #e11d48; }
+    .btn.amber { background: #d97706; }
+    .btn.green { background: #059669; }
+    footer { text-align: center; margin-top: 44px; color: #64748b; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="pill">单文件纯离线运行 · 希沃大屏触控优化 · 1对1极速定制</div>
+      <h1>交互式公开课课件 & 商业数据看板<br/>在线实操演示厅</h1>
+      <p class="sub">以下 4 款作品均为真实可交互成品，手机、电脑与教室电子白板直接点开即可拖拽试玩。承接中小学物理/数学/化学公开课交互课件定制、Excel/VBA 财务利润看板、飞书多维表格业务系统及 LaTeX 期刊排版。</p>
+    </header>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="tag t-blue">高中物理公开课</span>
+          <h2>🎯 平抛与斜抛运动实验室</h2>
+          <p>支持 30°/45°/60° 互余角同屏轨迹对比、频闪等距投影、实时 vx/vy 速度矢量分解、月球重力对比与浅色投影模式一键切换。</p>
+        </div>
+        <ul class="feats"><li>✓ 单文件离线双击秒开</li><li>✓ 慢放时间轴 + 导出实验 CSV</li></ul>
+        <a class="btn" href="./physics_projectile_lab.html">▶ 立即在线体验</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag t-pink">高中数学 3D 空间</span>
+          <h2>🧊 3D 立体几何动态截面实验室</h2>
+          <p>360° 自由旋转正方体、正四面体、正四棱锥、正八面体；滑动任意平面参数实时切出正六边形并计算截面面积。</p>
+        </div>
+        <ul class="feats"><li>✓ 零依赖，希沃白板触控丝滑</li><li>✓ 体对角线 + 外接球 + 顶点标注</li></ul>
+        <a class="btn pink" href="./math_3d_geometry_lab.html">▶ 立即在线体验</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag t-amber">初中物理王牌课题</span>
+          <h2>🔦 凸透镜成像规律光路实验室</h2>
+          <p>直接拖拽发光蜡烛实时追踪三条特殊光线，一键切换照相机/等大/投影仪/不成像/放大镜 5 大场景及凸/凹透镜对比。</p>
+        </div>
+        <ul class="feats"><li>✓ 严格精确 1/f = 1/u + 1/v</li><li>✓ 实像/虚像反向延长线清晰区分</li></ul>
+        <a class="btn amber" href="./optics_lens_lab.html">▶ 立即在线体验</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag t-green">电商 / 财务 / 小微团队</span>
+          <h2>📊 电商利润预警 & 飞书多维表格</h2>
+          <p>自动扣除退货快递损、平台扣点与广告投流，实时修改投流费瞬间触发亏损标红预警；附飞书进销存缺货群播报视图。</p>
+        </div>
+        <ul class="feats"><li>✓ Excel / WPS 公式 VBA 交付</li><li>✓ 飞书多维表格 + 群机器人提醒</li></ul>
+        <a class="btn green" href="./dashboard_live_demo.html">▶ 立即在线体验</a>
+      </div>
+    </div>
+    <footer><p>Interactive Lab Studio · 原创可交互展示大厅 · 支持按教案或业务表格 1 对 1 定制交付</p></footer>
+  </div>
+</body>
+</html>

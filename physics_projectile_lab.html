@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>高中物理公开课 · 平抛与斜抛运动交互实验室（离线大屏版）</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --accent-3: #34d399;
+      --danger: #fb7185;
+      --canvas-bg: #0b1220;
+      --grid: rgba(148, 163, 184, 0.14);
+      --axis: rgba(226, 232, 240, 0.55);
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --panel: #ffffff;
+      --panel-border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #d97706;
+      --accent-3: #059669;
+      --danger: #e11d48;
+      --canvas-bg: #ffffff;
+      --grid: rgba(15, 23, 42, 0.08);
+      --axis: rgba(15, 23, 42, 0.55);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      user-select: none;
+    }
+    header {
+      height: 56px;
+      padding: 0 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--panel-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--panel-border);
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary {
+      background: var(--accent);
+      color: #0b1220;
+      border-color: var(--accent);
+    }
+    body.light .btn.primary { color: #ffffff; }
+    .btn.primary:hover { filter: brightness(1.08); color: #0b1220; }
+    body.light .btn.primary:hover { color: #ffffff; }
+    .btn.warn {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-2);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .btn.danger {
+      background: rgba(251, 113, 133, 0.12);
+      color: var(--danger);
+      border-color: rgba(251, 113, 133, 0.35);
+    }
+    .main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      min-height: 0;
+    }
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      gap: 12px;
+      min-width: 0;
+      min-height: 0;
+    }
+    .kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .kpi-val {
+      font-size: 19px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+    .kpi-val.c2 { color: var(--accent-2); }
+    .kpi-val.c3 { color: var(--accent-3); }
+    .kpi-val.c4 { color: var(--danger); }
+    .canvas-box {
+      flex: 1;
+      position: relative;
+      background: var(--canvas-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 240px;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    .legend {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      pointer-events: none;
+    }
+    body.light .legend {
+      background: rgba(255, 255, 255, 0.9);
+      color: #1e293b;
+    }
+    .legend-item { display: flex; align-items: center; gap: 7px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .timeline-bar {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .timeline-bar input[type="range"] { flex: 1; }
+    .sidebar {
+      background: var(--panel);
+      border-left: 1px solid var(--panel-border);
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: rgba(148, 163, 184, 0.04);
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .control {
+      margin-bottom: 12px;
+    }
+    .control:last-child { margin-bottom: 0; }
+    .control-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+    .control-val {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-2);
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .preset-btn {
+      padding: 8px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--panel-border);
+      background: transparent;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+    }
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .toggle-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .formula-box {
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .formula-box b { color: var(--text); }
+    @media (max-width: 960px) {
+      .main { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+      .sidebar { max-height: 38vh; border-left: none; border-top: 1px solid var(--panel-border); }
+      .kpi-bar { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>🎯 平抛与斜抛运动 · 交互式物理实验室</span>
+      <span class="badge">单文件离线运行 · 适配希沃大屏触控</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn primary" id="btnLaunch">▶ 发射演示</button>
+      <button class="btn warn" id="btnPause">⏸ 暂停 / 继续</button>
+      <button class="btn" id="btnCompare">📌 锁定当前轨迹对比</button>
+      <button class="btn danger" id="btnClear">🗑 清空对比</button>
+      <button class="btn" id="btnExport">📥 导出实验数据 CSV</button>
+      <button class="btn" id="btnTheme">☀ 浅色/深色切换</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <div class="stage-wrap">
+      <div class="kpi-bar">
+        <div class="kpi">
+          <div class="kpi-label">当前时刻 t</div>
+          <div class="kpi-val" id="kpiT">0.00 s</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">水平位移 x / 总射程 R</div>
+          <div class="kpi-val c3" id="kpiX">0.00 m</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">当前高度 y / 最高点 H</div>
+          <div class="kpi-val c2" id="kpiY">0.00 m</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">瞬时合速度 v (vx, vy)</div>
+          <div class="kpi-val" id="kpiV">0.0 m/s</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">速度偏转角 α</div>
+          <div class="kpi-val c4" id="kpiAlpha">0.0°</div>
+        </div>
+      </div>
+
+      <div class="canvas-box">
+        <canvas id="simCanvas"></canvas>
+        <div class="legend">
+          <div class="legend-item"><span class="dot" style="background:#38bdf8"></span> 当前运动轨迹 / 频闪点</div>
+          <div class="legend-item"><span class="dot" style="background:#34d399"></span> 水平分速度 vx（匀速验证）</div>
+          <div class="legend-item"><span class="dot" style="background:#fb7185"></span> 竖直分速度 vy（自由落体）</div>
+          <div class="legend-item"><span class="dot" style="background:#f59e0b"></span> 合速度矢量 v</div>
+        </div>
+      </div>
+
+      <div class="timeline-bar">
+        <span style="font-size:13px;font-weight:700;white-space:nowrap;">⏱ 时间轴回放</span>
+        <input type="range" id="timeScrubber" min="0" max="1000" value="0" />
+        <span id="timeLabel" style="font-size:13px;font-variant-numeric:tabular-nums;min-width:110px;text-align:right;">0.00 / 0.00 s</span>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="card">
+        <div class="card-title"><span>⚡ 一键课堂经典对比场景</span></div>
+        <div class="preset-grid">
+          <button class="preset-btn active" data-preset="flat">高台平抛 (θ=0°)</button>
+          <button class="preset-btn" data-preset="45deg">最大射程 (θ=45°)</button>
+          <button class="preset-btn" data-preset="comp">互余角对比 (30°/60°)</button>
+          <button class="preset-btn" data-preset="moon">月球低重力对比</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🎛 实验参数实时调节</span></div>
+        <div class="control">
+          <div class="control-head"><span>初速度 v₀</span><span class="control-val" id="valV0">25 m/s</span></div>
+          <input type="range" id="sliderV0" min="5" max="50" step="1" value="25" />
+        </div>
+        <div class="control">
+          <div class="control-head"><span>抛射角 θ（0°=纯平抛）</span><span class="control-val" id="valTheta">0°</span></div>
+          <input type="range" id="sliderTheta" min="0" max="85" step="1" value="0" />
+        </div>
+        <div class="control">
+          <div class="control-head"><span>抛出高度 h</span><span class="control-val" id="valH">45 m</span></div>
+          <input type="range" id="sliderH" min="0" max="80" step="1" value="45" />
+        </div>
+        <div class="control">
+          <div class="control-head"><span>重力加速度 g</span><span class="control-val" id="valG">9.8 m/s²</span></div>
+          <input type="range" id="sliderG" min="1.6" max="15.0" step="0.1" value="9.8" />
+        </div>
+        <div class="control">
+          <div class="control-head"><span>播放倍速（慢放讲解）</span><span class="control-val" id="valSpeed">0.50x</span></div>
+          <input type="range" id="sliderSpeed" min="0.1" max="1.5" step="0.05" value="0.5" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🔬 教学辅助图层开关</span></div>
+        <div class="toggle-list">
+          <label class="toggle-row"><span>显示频闪照相（等时间间隔 Δt=0.3s）</span><input type="checkbox" id="chkStrobe" checked /></label>
+          <label class="toggle-row"><span>显示实时速度矢量分解 (vx, vy, v)</span><input type="checkbox" id="chkVectors" checked /></label>
+          <label class="toggle-row"><span>显示水平/竖直辅助投影线</span><input type="checkbox" id="chkProj" checked /></label>
+          <label class="toggle-row"><span>开启空气阻力对比 (k=0.025)</span><input type="checkbox" id="chkDrag" /></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📐 核心物理方程（无阻理想态）</span></div>
+        <div class="formula-box">
+          <div><b>水平方向：</b> x(t) = v₀·cosθ·t</div>
+          <div><b>竖直方向：</b> y(t) = h + v₀·sinθ·t − ½gt²</div>
+          <div><b>速度分量：</b> vₓ = v₀·cosθ，vᵧ = v₀·sinθ − gt</div>
+          <div id="theorySummary" style="margin-top:6px;color:var(--accent-3);font-family:inherit;font-size:12px;"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const state = {
+      v0: 25,
+      theta: 0,
+      h: 45,
+      g: 9.8,
+      speed: 0.5,
+      strobe: true,
+      vectors: true,
+      proj: true,
+      drag: false,
+      running: false,
+      simTime: 0,
+      points: [],
+      totalTime: 0,
+      maxX: 100,
+      maxY: 60,
+      savedTrails: []
+    };
+
+    const trailColors = ['#a78bfa', '#f472b6', '#facc15', '#2dd4bf', '#fb923c'];
+
+    function computeTrajectory(params) {
+      const { v0, theta, h, g, drag } = params;
+      const rad = (theta * Math.PI) / 180;
+      let vx = v0 * Math.cos(rad);
+      let vy = v0 * Math.sin(rad);
+      let x = 0;
+      let y = h;
+      let t = 0;
+      const dt = 0.005;
+      const k = drag ? 0.025 : 0;
+      const pts = [{ t, x, y, vx, vy }];
+
+      let guard = 0;
+      while (y >= 0 && guard < 12000) {
+        const v = Math.hypot(vx, vy);
+        const ax = -k * v * vx;
+        const ay = -g - k * v * vy;
+        // RK2 midpoint for smooth accuracy
+        const vxMid = vx + ax * dt * 0.5;
+        const vyMid = vy + ay * dt * 0.5;
+        const vMid = Math.hypot(vxMid, vyMid);
+        const axMid = -k * vMid * vxMid;
+        const ayMid = -g - k * vMid * vyMid;
+
+        const nextX = x + vxMid * dt;
+        const nextY = y + vyMid * dt;
+        const nextVx = vx + axMid * dt;
+        const nextVy = vy + ayMid * dt;
+        const nextT = t + dt;
+
+        if (nextY < 0) {
+          const frac = y / (y - nextY);
+          pts.push({
+            t: t + dt * frac,
+            x: x + (nextX - x) * frac,
+            y: 0,
+            vx: vx + (nextVx - vx) * frac,
+            vy: vy + (nextVy - vy) * frac
+          });
+          break;
+        }
+        x = nextX; y = nextY; vx = nextVx; vy = nextVy; t = nextT;
+        pts.push({ t, x, y, vx, vy });
+        guard++;
+      }
+
+      const maxX = Math.max(...pts.map(p => p.x), 20);
+      const maxY = Math.max(...pts.map(p => p.y), 20);
+      return { pts, totalTime: pts[pts.length - 1].t, maxX, maxY };
+    }
+
+    function recalc(resetTime = true) {
+      const res = computeTrajectory(state);
+      state.points = res.pts;
+      state.totalTime = res.totalTime;
+
+      let globalMaxX = res.maxX;
+      let globalMaxY = res.maxY;
+      for (const tr of state.savedTrails) {
+        globalMaxX = Math.max(globalMaxX, tr.maxX);
+        globalMaxY = Math.max(globalMaxY, tr.maxY);
+      }
+      state.maxX = Math.ceil((globalMaxX * 1.15) / 10) * 10;
+      state.maxY = Math.ceil((globalMaxY * 1.2) / 10) * 10;
+
+      if (resetTime) {
+        state.simTime = 0;
+        document.getElementById('timeScrubber').value = 0;
+      } else {
+        state.simTime = Math.min(state.simTime, state.totalTime);
+      }
+
+      const last = state.points[state.points.length - 1];
+      const peakY = Math.max(...state.points.map(p => p.y));
+      document.getElementById('theorySummary').textContent =
+        `本次预测：总飞行时间 ${state.totalTime.toFixed(2)} s ｜ 总射程 ${last.x.toFixed(1)} m ｜ 最大高度 ${peakY.toFixed(1)} m`;
+
+      updateKPIs();
+      draw();
+    }
+
+    function getPointAtTime(t) {
+      if (!state.points.length) return { t: 0, x: 0, y: 0, vx: 0, vy: 0 };
+      if (t <= 0) return state.points[0];
+      if (t >= state.totalTime) return state.points[state.points.length - 1];
+      let lo = 0, hi = state.points.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (state.points[mid].t < t) lo = mid + 1;
+        else hi = mid;
+      }
+      return state.points[lo];
+    }
+
+    function updateKPIs() {
+      const pt = getPointAtTime(state.simTime);
+      const last = state.points[state.points.length - 1];
+      const peakY = Math.max(...state.points.map(p => p.y));
+      const v = Math.hypot(pt.vx, pt.vy);
+      const alpha = (Math.atan2(pt.vy, pt.vx) * 180) / Math.PI;
+
+      document.getElementById('kpiT').textContent = `${pt.t.toFixed(2)} s`;
+      document.getElementById('kpiX').textContent = `${pt.x.toFixed(1)} / ${last.x.toFixed(1)} m`;
+      document.getElementById('kpiY').textContent = `${pt.y.toFixed(1)} / ${peakY.toFixed(1)} m`;
+      document.getElementById('kpiV').textContent = `${v.toFixed(1)} (${pt.vx.toFixed(1)}, ${pt.vy.toFixed(1)})`;
+      document.getElementById('kpiAlpha').textContent = `${alpha.toFixed(1)}°`;
+      document.getElementById('timeLabel').textContent = `${pt.t.toFixed(2)} / ${state.totalTime.toFixed(2)} s`;
+      const ratio = state.totalTime > 0 ? Math.round((state.simTime / state.totalTime) * 1000) : 0;
+      document.getElementById('timeScrubber').value = ratio;
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(200, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+
+    function drawArrow(x1, y1, x2, y2, color, label) {
+      const head = 9;
+      const angle = Math.atan2(y2 - y1, x2 - x1);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+
+      if (label) {
+        ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
+        ctx.fillText(label, x2 + 6, y2 - 4);
+      }
+      ctx.restore();
+    }
+
+    function draw() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (!w || !h) return;
+
+      const styles = getComputedStyle(document.body);
+      const gridColor = styles.getPropertyValue('--grid').trim();
+      const axisColor = styles.getPropertyValue('--axis').trim();
+      const textColor = styles.getPropertyValue('--muted').trim();
+
+      ctx.clearRect(0, 0, w, h);
+
+      const padL = 56, padR = 30, padT = 26, padB = 42;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const scale = Math.min(plotW / state.maxX, plotH / state.maxY);
+
+      const toX = (mx) => padL + mx * scale;
+      const toY = (my) => h - padB - my * scale;
+
+      // Grid lines
+      const step = state.maxX > 160 ? 20 : state.maxX > 80 ? 10 : 5;
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      ctx.font = '11px system-ui, sans-serif';
+      ctx.fillStyle = textColor;
+
+      for (let gx = 0; gx <= state.maxX; gx += step) {
+        const px = toX(gx);
+        if (px > w - padR + 4) break;
+        ctx.beginPath(); ctx.moveTo(px, padT); ctx.lineTo(px, h - padB); ctx.stroke();
+        ctx.fillText(`${gx}m`, px - 10, h - padB + 18);
+      }
+      for (let gy = 0; gy <= state.maxY; gy += step) {
+        const py = toY(gy);
+        if (py < padT - 4) break;
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+        ctx.fillText(`${gy}m`, 10, py + 4);
+      }
+
+      // Ground & Axes
+      ctx.strokeStyle = axisColor;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, h - padB);
+      ctx.lineTo(w - padR, h - padB);
+      ctx.stroke();
+
+      // Launch platform tower if h > 0
+      if (state.h > 0) {
+        const py = toY(state.h);
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.22)';
+        ctx.fillRect(padL - 26, py, 26, h - padB - py);
+        ctx.strokeStyle = axisColor;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(padL - 26, py, 26, h - padB - py);
+      }
+
+      // Saved comparison trails
+      state.savedTrails.forEach((tr, idx) => {
+        ctx.save();
+        ctx.strokeStyle = tr.color;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        tr.pts.forEach((p, i) => {
+          const px = toX(p.x), py = toY(p.y);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        const midPt = tr.pts[Math.floor(tr.pts.length * 0.55)];
+        ctx.fillStyle = tr.color;
+        ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
+        ctx.fillText(tr.label, toX(midPt.x) + 6, toY(midPt.y) - 8);
+        ctx.restore();
+      });
+
+      // Full faint preview curve
+      ctx.save();
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      state.points.forEach((p, i) => {
+        const px = toX(p.x), py = toY(p.y);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      ctx.restore();
+
+      // Active traced trajectory up to simTime
+      ctx.save();
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      let started = false;
+      for (const p of state.points) {
+        if (p.t > state.simTime) break;
+        const px = toX(p.x), py = toY(p.y);
+        if (!started) { ctx.moveTo(px, py); started = true; }
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Stroboscopic equal-time points (Δt = 0.3s)
+      if (state.strobe) {
+        const dtStrobe = 0.3;
+        for (let st = 0; st <= state.simTime + 0.001; st += dtStrobe) {
+          const sp = getPointAtTime(st);
+          const px = toX(sp.x), py = toY(sp.y);
+          if (state.proj) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+            ctx.setLineDash([3, 3]);
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(px, py); ctx.lineTo(px, h - padB);
+            ctx.moveTo(px, py); ctx.lineTo(padL, py);
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.5)';
+          ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Current ball & velocity vectors
+      const cur = getPointAtTime(state.simTime);
+      const bx = toX(cur.x), by = toY(cur.y);
+
+      if (state.proj) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(bx, by); ctx.lineTo(bx, h - padB);
+        ctx.moveTo(bx, by); ctx.lineTo(padL, by);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (state.vectors) {
+        const vScale = 2.2;
+        drawArrow(bx, by, bx + cur.vx * vScale, by, '#34d399', `vx=${cur.vx.toFixed(1)}`);
+        drawArrow(bx, by, bx, by - cur.vy * vScale, '#fb7185', `vy=${cur.vy.toFixed(1)}`);
+        drawArrow(bx, by, bx + cur.vx * vScale, by - cur.vy * vScale, '#f59e0b', `v=${Math.hypot(cur.vx, cur.vy).toFixed(1)}`);
+      }
+
+      // Ball body
+      ctx.save();
+      ctx.beginPath();
+      ctx.fillStyle = '#38bdf8';
+      ctx.shadowColor = '#38bdf8';
+      ctx.shadowBlur = 12;
+      ctx.arc(bx, by, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    let lastTs = null;
+    function tick(ts) {
+      if (state.running) {
+        if (lastTs !== null) {
+          const dt = Math.min(0.05, (ts - lastTs) / 1000) * state.speed;
+          state.simTime += dt;
+          if (state.simTime >= state.totalTime) {
+            state.simTime = state.totalTime;
+            state.running = false;
+          }
+          updateKPIs();
+          draw();
+        }
+        lastTs = ts;
+      } else {
+        lastTs = null;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Bind sliders
+    function bindSlider(id, key, valId, suffix) {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => {
+        state[key] = parseFloat(el.value);
+        document.getElementById(valId).textContent = `${el.value}${suffix}`;
+        if (key !== 'speed') {
+          state.running = false;
+          recalc(true);
+        }
+      });
+    }
+    bindSlider('sliderV0', 'v0', 'valV0', ' m/s');
+    bindSlider('sliderTheta', 'theta', 'valTheta', '°');
+    bindSlider('sliderH', 'h', 'valH', ' m');
+    bindSlider('sliderG', 'g', 'valG', ' m/s²');
+    bindSlider('sliderSpeed', 'speed', 'valSpeed', 'x');
+
+    ['chkStrobe:strobe', 'chkVectors:vectors', 'chkProj:proj', 'chkDrag:drag'].forEach(pair => {
+      const [id, key] = pair.split(':');
+      document.getElementById(id).addEventListener('change', (e) => {
+        state[key] = e.target.checked;
+        if (key === 'drag') recalc(false);
+        else draw();
+      });
+    });
+
+    document.getElementById('timeScrubber').addEventListener('input', (e) => {
+      state.running = false;
+      state.simTime = (parseFloat(e.target.value) / 1000) * state.totalTime;
+      updateKPIs();
+      draw();
+    });
+
+    document.getElementById('btnLaunch').addEventListener('click', () => {
+      state.simTime = 0;
+      state.running = true;
+    });
+    document.getElementById('btnPause').addEventListener('click', () => {
+      if (state.simTime >= state.totalTime) state.simTime = 0;
+      state.running = !state.running;
+    });
+    document.getElementById('btnCompare').addEventListener('click', () => {
+      const color = trailColors[state.savedTrails.length % trailColors.length];
+      state.savedTrails.push({
+        pts: state.points.slice(),
+        maxX: Math.max(...state.points.map(p => p.x)),
+        maxY: Math.max(...state.points.map(p => p.y)),
+        color,
+        label: `v0=${state.v0}, θ=${state.theta}°, g=${state.g}${state.drag ? '(阻)' : ''}`
+      });
+      recalc(false);
+    });
+    document.getElementById('btnClear').addEventListener('click', () => {
+      state.savedTrails = [];
+      recalc(false);
+    });
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      draw();
+    });
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const rows = ['t(s),x(m),y(m),vx(m/s),vy(m/s),v(m/s)'];
+      for (let t = 0; t <= state.totalTime + 0.001; t += 0.1) {
+        const p = getPointAtTime(Math.min(t, state.totalTime));
+        rows.push([p.t.toFixed(2), p.x.toFixed(3), p.y.toFixed(3), p.vx.toFixed(3), p.vy.toFixed(3), Math.hypot(p.vx, p.vy).toFixed(3)].join(','));
+      }
+      const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `物理抛体实验数据_v0_${state.v0}_theta_${state.theta}.csv`;
+      a.click();
+    });
+
+    function setParams(v0, theta, h, g) {
+      state.v0 = v0; state.theta = theta; state.h = h; state.g = g;
+      document.getElementById('sliderV0').value = v0; document.getElementById('valV0').textContent = `${v0} m/s`;
+      document.getElementById('sliderTheta').value = theta; document.getElementById('valTheta').textContent = `${theta}°`;
+      document.getElementById('sliderH').value = h; document.getElementById('valH').textContent = `${h} m`;
+      document.getElementById('sliderG').value = g; document.getElementById('valG').textContent = `${g} m/s²`;
+    }
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.savedTrails = [];
+        const p = btn.dataset.preset;
+        if (p === 'flat') {
+          setParams(25, 0, 45, 9.8);
+          recalc(true);
+          state.running = true;
+        } else if (p === '45deg') {
+          setParams(30, 45, 0, 9.8);
+          recalc(true);
+          state.running = true;
+        } else if (p === 'comp') {
+          // 预先锁定 30° 与 45°，当前运行 60° 直观验证互余角等射程！
+          setParams(30, 30, 0, 9.8);
+          const r30 = computeTrajectory(state);
+          state.savedTrails.push({ pts: r30.pts, maxX: r30.maxX, maxY: r30.maxY, color: '#a78bfa', label: 'θ=30° (等射程对照)' });
+          setParams(30, 45, 0, 9.8);
+          const r45 = computeTrajectory(state);
+          state.savedTrails.push({ pts: r45.pts, maxX: r45.maxX, maxY: r45.maxY, color: '#facc15', label: 'θ=45° (最大射程)' });
+          setParams(30, 60, 0, 9.8);
+          recalc(true);
+          state.running = true;
+        } else if (p === 'moon') {
+          setParams(20, 45, 0, 9.8);
+          const rEarth = computeTrajectory(state);
+          state.savedTrails.push({ pts: rEarth.pts, maxX: rEarth.maxX, maxY: rEarth.maxY, color: '#2dd4bf', label: '地球 g=9.8' });
+          setParams(20, 45, 0, 1.6);
+          recalc(true);
+          state.running = true;
+        }
+      });
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    recalc(true);
+    resizeCanvas();
+    // 默认展示到 65% 轨迹位置方便首屏一眼看懂矢量分解与频闪
+    state.simTime = state.totalTime * 0.65;
+    updateKPIs();
+    draw();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

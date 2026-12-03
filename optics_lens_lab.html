@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初中物理公开课 · 凸透镜成像规律 交互式光路实验室</title>
+<style>
+:root{
+  --bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#294361;--text:#e9f2ff;
+  --muted:#91a8c4;--cyan:#39d9ff;--yellow:#ffd166;--red:#ff708d;--green:#58e6a5;
+  --shadow:0 12px 30px rgba(0,0,0,.25);
+}
+body.light{
+  --bg:#f3f6fa;--panel:#fff;--panel2:#edf3f9;--line:#cbd7e5;--text:#152238;
+  --muted:#52677f;--cyan:#087ea2;--yellow:#bf7b00;--red:#c53355;--green:#087f59;
+  --shadow:0 8px 24px rgba(44,70,100,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input{font:inherit}
+.app{height:100vh;display:flex;flex-direction:column;padding:18px 22px;gap:14px;min-width:1000px}
+header{display:flex;align-items:center;justify-content:space-between;min-height:50px}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:38px;height:38px;border:2px solid var(--cyan);border-radius:50%;position:relative;box-shadow:0 0 18px rgba(57,217,255,.3)}
+.logo:before,.logo:after{content:"";position:absolute;left:50%;top:50%;background:var(--cyan);transform:translate(-50%,-50%)}
+.logo:before{width:24px;height:2px}.logo:after{width:2px;height:24px}
+h1{font-size:clamp(18px,2vw,27px);margin:0;letter-spacing:1px}
+.subtitle{font-size:12px;color:var(--muted);margin-top:3px}
+.header-actions{display:flex;align-items:center;gap:10px}
+.icon-btn,.preset,.toggle-btn{border:1px solid var(--line);color:var(--text);background:var(--panel);border-radius:9px;padding:9px 13px;cursor:pointer;transition:.2s}
+.icon-btn:hover,.preset:hover,.toggle-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:linear-gradient(135deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:12px;padding:12px 17px;box-shadow:var(--shadow);min-width:0}
+.kpi-label{font-size:12px;color:var(--muted);margin-bottom:5px}.kpi-value{font-size:22px;font-weight:700;color:var(--cyan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kpi:nth-child(2) .kpi-value{color:var(--yellow)}.kpi:nth-child(3) .kpi-value{color:var(--green)}.kpi:nth-child(4) .kpi-value{font-size:17px;color:var(--red)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px;min-height:0;flex:1}
+.stage{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.stage-top{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.status{color:var(--cyan);font-weight:700}.canvas-wrap{position:relative;flex:1;min-height:0}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas.dragging{cursor:grabbing}
+.legend{position:absolute;left:15px;bottom:14px;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);pointer-events:none}
+.legend span{display:flex;align-items:center;gap:5px}.dot{width:18px;height:3px;background:var(--cyan);display:inline-block}.dot.yellow{background:var(--yellow)}.dot.red{background:var(--red);border-top:1px dashed var(--red);height:0}
+.sidebar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);overflow:auto}
+.section{padding-bottom:15px;margin-bottom:15px;border-bottom:1px solid var(--line)}.section:last-child{border-bottom:0;margin-bottom:0}
+.section-title{font-size:13px;color:var(--muted);margin-bottom:12px;font-weight:700;letter-spacing:.5px}
+.control{margin:13px 0}.control-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:7px}.value{color:var(--cyan);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--cyan);cursor:pointer}
+.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.preset{padding:9px 5px;font-size:12px}.preset.active{background:var(--cyan);color:#03121c;border-color:var(--cyan);font-weight:700}
+.check{display:flex;gap:8px;align-items:center;font-size:13px;margin:10px 0;color:var(--text);cursor:pointer}.check input{accent-color:var(--cyan);width:16px;height:16px}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px}.mode-switch button{padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);cursor:pointer}.mode-switch button.active{color:var(--cyan);border-color:var(--cyan);background:rgba(57,217,255,.1)}
+.note{font-size:12px;line-height:1.7;color:var(--muted);background:var(--panel2);border-radius:8px;padding:9px}.formula{font-family:Georgia,serif;color:var(--yellow);font-size:17px;text-align:center;margin:9px 0}
+@media(max-height:760px){.app{padding:12px 16px;gap:9px}.kpi{padding:8px 12px}.sidebar{padding:12px}.section{padding-bottom:9px;margin-bottom:9px}.control{margin:8px 0}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo"></div>
+      <div><h1>凸透镜成像规律 · 交互式光路实验室</h1><div class="subtitle">初中物理公开课 · 希沃大屏离线版</div></div>
+    </div>
+    <div class="header-actions"><button class="icon-btn" id="themeBtn">☀ 浅色投影模式</button></div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><div class="kpi-label">物距 u</div><div class="kpi-value" id="uKpi">—</div></div>
+    <div class="kpi"><div class="kpi-label">像距 v</div><div class="kpi-value" id="vKpi">—</div></div>
+    <div class="kpi"><div class="kpi-label">放大率 m</div><div class="kpi-value" id="mKpi">—</div></div>
+    <div class="kpi"><div class="kpi-label">成像性质</div><div class="kpi-value" id="typeKpi">—</div></div>
+  </section>
+
+  <main class="workspace">
+    <section class="stage">
+      <div class="stage-top"><span>光路实验台 · 拖动左侧发光蜡烛改变物距</span><span class="status" id="status">系统就绪</span></div>
+      <div class="canvas-wrap"><canvas id="optics"></canvas>
+        <div class="legend"><span><i class="dot"></i>特殊光线</span><span><i class="dot yellow"></i>主光轴 / 标尺</span><span><i class="dot red"></i>虚像反向延长线</span></div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="section">
+        <div class="section-title">参数调节</div>
+        <div class="control"><div class="control-row"><span>物距 u</span><span class="value" id="uVal">20.0 cm</span></div><input id="uRange" type="range" min="4" max="40" step=".1" value="20"></div>
+        <div class="control"><div class="control-row"><span>焦距 f</span><span class="value" id="fVal">10.0 cm</span></div><input id="fRange" type="range" min="6" max="16" step=".1" value="10"></div>
+        <div class="control"><div class="control-row"><span>物高 h</span><span class="value" id="hVal">6.0 cm</span></div><input id="hRange" type="range" min="2" max="10" step=".1" value="6"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">课堂五档预设</div>
+        <div class="preset-grid">
+          <button class="preset" data-preset="camera">u ＞ 2f<br>照相机</button>
+          <button class="preset" data-preset="equal">u ＝ 2f<br>等大</button>
+          <button class="preset" data-preset="projector">f ＜ u ＜ 2f<br>投影仪</button>
+          <button class="preset" data-preset="none">u ＝ f<br>不成像</button>
+          <button class="preset" data-preset="magnifier">u ＜ f<br>放大镜</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">图层与透镜</div>
+        <label class="check"><input id="raysCheck" type="checkbox" checked>显示三条特殊光线</label>
+        <label class="check"><input id="guideCheck" type="checkbox" checked>显示像距辅助线</label>
+        <div class="mode-switch"><button id="convexBtn" class="active">凸透镜</button><button id="concaveBtn">凹透镜</button></div>
+      </div>
+
+      <div class="section">
+        <div class="formula">1 / f ＝ 1 / u ＋ 1 / v</div>
+        <div class="note">提示：光具座刻度以透镜光心 O 为零点。可用鼠标或触摸直接拖动蜡烛。凹透镜的焦距按光学符号 convention 取负值。</div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script>
+"use strict";
+const canvas=document.getElementById("optics"),ctx=canvas.getContext("2d");
+const state={u:20,f:10,h:6,lens:"convex",rays:true,guide:true,drag:false,theme:"dark"};
+const $=id=>document.getElementById(id);
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function signedF(){return state.lens==="convex"?state.f:-state.f}
+function result(){
+  const F=signedF(), den=state.u-F;
+  if(state.lens==="convex" && Math.abs(den)<.05)return {none:true,F};
+  const v=F*state.u/den, m=-v/state.u;
+  return {v,m,F,none:false,real:v>0,virtual:v<0};
+}
+function resize(){
+  const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);draw();
+}
+function geom(){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  const lensX=w*.58, axis=h*.58;
+  const scale=Math.max(5,Math.min((lensX-72)/42,(w-lensX-72)/46));
+  return {w,h,lensX,axis,scale};
+}
+function text(t,x,y,size=12,color="var(--muted)",align="center"){
+  ctx.font=size+"px 'Microsoft YaHei',Arial";ctx.textAlign=align;ctx.fillStyle=color;ctx.fillText(t,x,y);
+}
+function line(x1,y1,x2,y2,color,width=1,dash=[]){
+  ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
+}
+function arrow(x,y,up,color){
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-up);ctx.stroke();
+  const tip=y-up, s=7, dir=up>0?1:-1;
+  ctx.beginPath();ctx.moveTo(x,tip);ctx.lineTo(x-s,tip+dir*s);ctx.lineTo(x+s,tip+dir*s);ctx.closePath();ctx.fill();
+}
+function drawCandle(x,axisY,heightPx,color,isVirtual=false){
+  ctx.save();
+  if(isVirtual)ctx.globalAlpha=0.72;
+  const topY=axisY-heightPx;
+  const dir=heightPx>=0?1:-1;
+  // Candle body
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(x,axisY);ctx.lineTo(x,topY+dir*10);ctx.stroke();
+  // Arrowhead / Flame tip
+  ctx.beginPath();
+  ctx.moveTo(x,topY);
+  ctx.lineTo(x-7,topY+dir*12);
+  ctx.lineTo(x+7,topY+dir*12);
+  ctx.closePath();
+  ctx.fill();
+  // Glowing flame halo for object
+  if(!isVirtual){
+    ctx.beginPath();
+    ctx.fillStyle="rgba(255,209,102,0.85)";
+    ctx.arc(x,topY+dir*2,4.5,0,Math.PI*2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+function draw(){
+  const g=geom(),r=result(),w=g.w,h=g.h,L=g.lensX,A=g.axis,s=g.scale;
+  ctx.clearRect(0,0,w,h);
+  const cs=getComputedStyle(document.body);
+  const bg=cs.getPropertyValue("--panel").trim();
+  const cyan=cs.getPropertyValue("--cyan").trim();
+  const yellow=cs.getPropertyValue("--yellow").trim();
+  const red=cs.getPropertyValue("--red").trim();
+  const green=cs.getPropertyValue("--green").trim();
+  const muted=cs.getPropertyValue("--muted").trim();
+  ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+
+  const xo=L-state.u*s, yo=A-state.h*s;
+  // Principal optical axis & cm ruler
+  line(34,A,w-30,A,yellow,2);
+  for(let cm=-40;cm<=40;cm+=2){
+    const x=L+cm*s;if(x<38||x>w-34)continue;
+    const major=cm%10===0;
+    line(x,A-(major?9:5),x,A+(major?9:5),yellow,1);
+    if(major&&cm!==0)text(Math.abs(cm)+"",x,A+24,11,muted);
+  }
+  text("cm",w-32,A+24,11,muted,"right");
+  const f=state.f;
+  [-2*f,-f,f,2*f].forEach((cm)=>{
+    const x=L+cm*s;
+    if(x>36&&x<w-36){
+      ctx.beginPath();ctx.fillStyle=yellow;ctx.arc(x,A,4,0,Math.PI*2);ctx.fill();
+      text(Math.abs(cm)===2*f?"2F":"F",x,A+42,12,yellow);
+    }
+  });
+  text("O",L,A+40,13,cyan);text("光心",L,A+56,11,muted);
+
+  // Lens shape (distinct convex vs concave!)
+  const lensH=Math.min(155,h*0.37);
+  ctx.save();ctx.translate(L,A);ctx.strokeStyle=cyan;ctx.fillStyle="rgba(57,217,255,.15)";ctx.lineWidth=2.2;
+  ctx.beginPath();
+  if(state.lens==="convex"){
+    ctx.moveTo(0,-lensH);
+    ctx.bezierCurveTo(-22,-lensH*0.5,-22,lensH*0.5,0,lensH);
+    ctx.bezierCurveTo(22,lensH*0.5,22,-lensH*0.5,0,-lensH);
+  }else{
+    ctx.moveTo(-16,-lensH);ctx.lineTo(16,-lensH);
+    ctx.quadraticCurveTo(4,0,16,lensH);
+    ctx.lineTo(-16,lensH);
+    ctx.quadraticCurveTo(-4,0,-16,-lensH);
+  }
+  ctx.closePath();ctx.fill();ctx.stroke();
+  line(0,-lensH,0,lensH,cyan,1,[4,4]);
+  ctx.restore();
+  text(state.lens==="convex"?"凸透镜 (会聚)":"凹透镜 (发散)",L,A-lensH-12,13,cyan);
+
+  // Draw rays behind object & image
+  if(state.rays)drawRays(g,r,cyan,red,green,yellow);
+
+  // Object (always upright above axis: +state.h*s)
+  drawCandle(xo,A,state.h*s,yellow,false);
+  text("发光蜡烛(物)",xo,A-state.h*s-12,12,yellow);
+
+  // Image (r.m > 0 upright, r.m < 0 inverted)
+  if(!r.none){
+    const xi=L+r.v*s, imgH=state.h*s*r.m;
+    if(xi>24&&xi<w-24){
+      drawCandle(xi,A,imgH,r.real?green:red,r.virtual);
+      const lblY=imgH>=0?(A-imgH-12):(A-imgH+18);
+      text(r.real?"清晰实像":"正立虚像",xi,lblY,12,r.real?green:red);
+    }
+    if(state.guide&&xi>24&&xi<w-24){
+      line(xi,A,xi,A-imgH,muted,1.2,[4,4]);
+      line(L,A+14,xi,A+14,r.real?green:red,1.5,[3,3]);
+      text("v = "+Math.abs(r.v).toFixed(1)+" cm",(L+xi)/2,A+11,11,r.real?green:red);
+    }
+  }else{
+    text("⚡ 物在焦点 F 上：折射光线互相平行，不成像",L+180,A-lensH+24,14,yellow);
+  }
+}
+function drawRays(g,r,cyan,red,green,yellow){
+  const {w,lensX:L,axis:A,scale:s}=g, xo=L-state.u*s, yo=A-state.h*s;
+  const right=w-24;
+  const fPx=state.f*s;
+  const farF=L+fPx, nearF=L-fPx;
+
+  if(state.lens==="convex"){
+    // Ray 1: Parallel to axis -> passes through far focus (farF, A)
+    line(xo,yo,L,yo,cyan,2);
+    const slope1=(A-yo)/(farF-L);
+    const y1Right=yo+slope1*(right-L);
+    line(L,yo,right,y1Right,cyan,2);
+
+    // Ray 2: Through optical center (L, A) undeviated
+    const slope2=(A-yo)/(L-xo);
+    const y2Right=A+slope2*(right-L);
+    line(xo,yo,right,y2Right,yellow,2);
+
+    // Ray 3: Through near focus (nearF, A) -> exits parallel (only when u != f)
+    if(!r.none && Math.abs(xo-nearF)>4){
+      const slope3=(A-yo)/(nearF-xo);
+      const yLens3=yo+slope3*(L-xo);
+      if(Math.abs(yLens3-A)<g.h*0.48){
+        line(xo,yo,L,yLens3,green,1.8);
+        line(L,yLens3,right,yLens3,green,1.8);
+        if(r.virtual){
+          const xi=L+r.v*s, yi=A-state.h*s*r.m;
+          line(L,yLens3,xi,yi,red,1.4,[6,5]);
+        }
+      }
+    }
+
+    // Virtual image dashed backward extensions (u < f)
+    if(r.virtual){
+      const xi=L+r.v*s, yi=A-state.h*s*r.m;
+      line(L,yo,xi,yi,red,1.5,[6,5]);
+      line(L,A,xi,yi,red,1.5,[6,5]);
+    }
+  }else{
+    // Concave lens (diverging)
+    const xi=L+r.v*s, yi=A-state.h*s*r.m;
+    // Ray 1: Parallel -> diverges as if from near focus (nearF, A)
+    line(xo,yo,L,yo,cyan,2);
+    const slope1=(yo-A)/(L-nearF);
+    line(L,yo,right,yo+slope1*(right-L),cyan,2);
+    line(L,yo,nearF,A,red,1.4,[6,5]); // dashed back to near F
+
+    // Ray 2: Through optical center (L, A) undeviated
+    const slope2=(A-yo)/(L-xo);
+    line(xo,yo,right,A+slope2*(right-L),yellow,2);
+
+    // Ray 3: Aimed at far focus (farF, A) -> exits parallel
+    const slope3=(A-yo)/(farF-xo);
+    const yLens3=yo+slope3*(L-xo);
+    line(xo,yo,L,yLens3,green,1.8);
+    line(L,yLens3,right,yLens3,green,1.8);
+    line(L,yLens3,xi,yi,red,1.4,[6,5]); // dashed back to virtual image
+  }
+}
+function update(){
+  const r=result();
+  $("uVal").textContent=state.u.toFixed(1)+" cm";$("fVal").textContent=state.f.toFixed(1)+" cm";$("hVal").textContent=state.h.toFixed(1)+" cm";
+  $("uKpi").textContent=state.u.toFixed(1)+" cm";
+  $("vKpi").textContent=r.none?"∞（平行光）":(r.v<0?"−":"")+Math.abs(r.v).toFixed(1)+" cm";
+  $("mKpi").textContent=r.none?"—":(r.m>=0?"+":"")+r.m.toFixed(2)+"×";
+  let type="";
+  if(r.none)type="平行光不成像";
+  else if(r.virtual)type=state.lens==="convex"?"正立放大虚像":"正立缩小虚像";
+  else if(Math.abs(Math.abs(r.m)-1)<.03)type="倒立等大实像";
+  else type=Math.abs(r.m)>1?"倒立放大实像":"倒立缩小实像";
+  $("typeKpi").textContent=type;
+  $("status").textContent=type;
+  draw();
+}
+function setParam(key,val){state[key]=Number(val);document.querySelectorAll(".preset").forEach(b=>b.classList.remove("active"));update()}
+$("uRange").addEventListener("input",e=>setParam("u",e.target.value));
+$("fRange").addEventListener("input",e=>setParam("f",e.target.value));
+$("hRange").addEventListener("input",e=>setParam("h",e.target.value));
+$("raysCheck").addEventListener("change",e=>{state.rays=e.target.checked;draw()});
+$("guideCheck").addEventListener("change",e=>{state.guide=e.target.checked;draw()});
+$("convexBtn").addEventListener("click",()=>{state.lens="convex";$("convexBtn").classList.add("active");$("concaveBtn").classList.remove("active");update()});
+$("concaveBtn").addEventListener("click",()=>{state.lens="concave";$("concaveBtn").classList.add("active");$("convexBtn").classList.remove("active");update()});
+$("themeBtn").addEventListener("click",()=>{
+  document.body.classList.toggle("light");state.theme=document.body.classList.contains("light")?"light":"dark";
+  $("themeBtn").textContent=state.theme==="light"?"☾ 深色专业模式":"☀ 浅色投影模式";draw();
+});
+const presets={
+ camera:()=>{state.u=30;state.f=10},equal:()=>{state.u=20;state.f=10},
+ projector:()=>{state.u=15;state.f=10},none:()=>{state.u=10;state.f=10},
+ magnifier:()=>{state.u=7;state.f=10}
+};
+document.querySelectorAll(".preset").forEach(b=>b.addEventListener("click",()=>{
+  presets[b.dataset.preset]();$("uRange").value=state.u;$("fRange").value=state.f;
+  document.querySelectorAll(".preset").forEach(x=>x.classList.remove("active"));b.classList.add("active");update();
+}));
+function pointerPos(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+canvas.addEventListener("pointerdown",e=>{
+  const p=pointerPos(e),g=geom(),xo=g.lensX-state.u*g.scale,yo=g.axis-state.h*g.scale;
+  if(Math.abs(p.x-xo)<28&&p.y>yo-25&&p.y<g.axis+15){state.drag=true;canvas.classList.add("dragging");canvas.setPointerCapture(e.pointerId)}
+});
+canvas.addEventListener("pointermove",e=>{
+  if(!state.drag)return;const p=pointerPos(e),g=geom();state.u=clamp((g.lensX-p.x)/g.scale,4,40);$("uRange").value=state.u;update();
+});
+canvas.addEventListener("pointerup",()=>{state.drag=false;canvas.classList.remove("dragging")});
+canvas.addEventListener("pointercancel",()=>{state.drag=false;canvas.classList.remove("dragging")});
+window.addEventListener("resize",resize);resize();update();
+</script>
+</body>
+</html>

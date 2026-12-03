@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>电商多渠道利润自动看板 & 飞书多维表格演示</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .topbar {
+      height: 52px;
+      background: #1e3a5f;
+      color: #fff;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 700; }
+    .tag {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.4);
+    }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.08);
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+    .view { flex: 1; padding: 14px 18px; display: none; flex-direction: column; gap: 12px; overflow: hidden; }
+    .view.active { display: flex; }
+
+    /* Excel View */
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; flex-shrink: 0; }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .kpi-card.flash { border-color: #dc2626; transform: scale(1.03); background: #fef2f2; }
+    .kpi-lbl { font-size: 12px; color: #64748b; font-weight: 600; margin-bottom: 5px; }
+    .kpi-num { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .c-blue { color: #0284c7; }
+    .c-green { color: #059669; }
+    .c-purple { color: #7c3aed; }
+    .c-amber { color: #d97706; }
+    .c-red { color: #dc2626; }
+
+    .excel-body { flex: 1; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 12px; min-height: 0; }
+    .panel {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e3a5f;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th {
+      background: #1e3a5f;
+      color: #fff;
+      padding: 7px 6px;
+      font-weight: 600;
+      text-align: center;
+      border: 1px solid #cbd5e1;
+    }
+    td {
+      padding: 6px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    tr.loss-row td { background: #fee2e2 !important; color: #991b1b; font-weight: 700; }
+    tr.hot-row td.profit-cell { background: #dcfce7; color: #166534; font-weight: 700; }
+    .edit-input {
+      width: 78px;
+      padding: 3px 6px;
+      border: 2px solid #0284c7;
+      border-radius: 5px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 12px;
+      background: #e0f2fe;
+      color: #0f172a;
+    }
+    .edit-input.danger { border-color: #dc2626; background: #fecaca; color: #991b1b; }
+    .charts-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+    .chart-box { flex: 1; position: relative; min-height: 0; }
+    .chart-box canvas { width: 100%; height: 100%; display: block; }
+
+    /* Feishu Bitable View */
+    .feishu-header {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .feishu-pills { display: flex; gap: 8px; }
+    .fpill {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .fpill.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .feishu-grid { flex: 1; display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 12px; min-height: 0; }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .st-ok { background: #dcfce7; color: #166534; }
+    .st-warn { background: #fef3c7; color: #92400e; }
+    .st-err { background: #fee2e2; color: #991b1b; }
+    .st-info { background: #dbeafe; color: #1e40af; }
+    .flow-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    .flow-step {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e3a5f;
+      margin-bottom: 4px;
+    }
+    .flow-desc { font-size: 11.5px; color: #475569; line-height: 1.5; }
+    .bot-alert {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #7f1d1d;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-left">
+      <span>📊 电商直播与店铺经营利润自动化看板（Excel / WPS / 飞书多维表格通用）</span>
+      <span class="tag">动态公式自动联动 · 亏损毫秒级预警</span>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" id="tabExcel" onclick="switchView('excel')">Excel 自动利润看板</button>
+      <button class="tab-btn" id="tabFeishu" onclick="switchView('feishu')">飞书多维表格 · 进销存+CRM</button>
+    </div>
+  </div>
+
+  <!-- VIEW 1: EXCEL DASHBOARD -->
+  <div class="view active" id="viewExcel">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-lbl">本月有效 GMV 实收</div>
+        <div class="kpi-num c-blue" id="kpiGmv">¥0</div>
+      </div>
+      <div class="kpi-card" id="cardProfit">
+        <div class="kpi-lbl">累计真实净利润</div>
+        <div class="kpi-num c-green" id="kpiProfit">¥0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">综合净利率</div>
+        <div class="kpi-num c-purple" id="kpiMargin">0.0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">整体广告投产比 ROI</div>
+        <div class="kpi-num c-amber" id="kpiRoi">0.00</div>
+      </div>
+      <div class="kpi-card" id="cardLoss">
+        <div class="kpi-lbl">亏损预警天数</div>
+        <div class="kpi-num c-red" id="kpiLossDays">0 天</div>
+      </div>
+    </div>
+
+    <div class="excel-body">
+      <div class="panel">
+        <div class="panel-title">
+          <span>🧾 每日订单与投流明细（修改黄色/蓝色投流费，全表公式与右侧图表自动刷新）</span>
+          <span style="font-size:11px;color:#64748b;">自动关联 SKU 成本 · 扣减退货快递损与平台佣金</span>
+        </div>
+        <div style="overflow:auto;flex:1;">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>渠道</th>
+                <th>商品名称</th>
+                <th>成交/退货</th>
+                <th>有效GMV</th>
+                <th>货品+快递</th>
+                <th>投流费(可改)</th>
+                <th>真实净利润</th>
+                <th>ROI</th>
+                <th>盈亏状态</th>
+              </tr>
+            </thead>
+            <tbody id="orderTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="charts-col">
+        <div class="panel" style="flex:1.05;">
+          <div class="panel-title"><span>📈 各渠道实收 GMV vs 净利润对比</span></div>
+          <div class="chart-box"><canvas id="barCanvas"></canvas></div>
+        </div>
+        <div class="panel" style="flex:0.95;">
+          <div class="panel-title"><span>🥧 整体 GMV 成本与净利润结构占比</span></div>
+          <div class="chart-box"><canvas id="pieCanvas"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: FEISHU BITABLE -->
+  <div class="view" id="viewFeishu">
+    <div class="feishu-header">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:34px;height:34px;border-radius:8px;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;">飞</div>
+        <div>
+          <div style="font-size:15px;font-weight:800;color:#0f172a;">中小电商全链路经营系统（飞书多维表格定制版）</div>
+          <div style="font-size:12px;color:#64748b;">打通「进销存库存预警 + 达人建联CRM + 每日利润仪表盘 + 飞书群机器人自动播报」</div>
+        </div>
+      </div>
+      <div class="feishu-pills">
+        <span class="fpill active">📦 实时库存与补货表</span>
+        <span class="fpill">🤝 达人建联 CRM</span>
+        <span class="fpill">💰 直播利润看板</span>
+        <span class="fpill">⚙ 自动化预警流 (3开启)</span>
+      </div>
+    </div>
+
+    <div class="feishu-grid">
+      <div class="panel">
+        <div class="panel-title">
+          <span>📦 SKU 实时进销存 & 补货预警视图（入库/出库表单自动扣减，无需手工算库存）</span>
+          <span class="status-badge st-info">高级权限已开：运营只看负责店铺</span>
+        </div>
+        <div style="overflow:auto;flex:1;">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU编码</th>
+                <th>商品名称</th>
+                <th>当前可用库存</th>
+                <th>近7日日均销量</th>
+                <th>可售天数</th>
+                <th>单件净毛利</th>
+                <th>保本ROI</th>
+                <th>补货预警状态</th>
+                <th>负责人</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>SKU-101</b></td><td>轻量防风冲锋衣</td><td><b>38 件</b></td><td>24 件/天</td><td style="color:#dc2626;font-weight:800;">1.6 天</td><td>¥115.55</td><td>1.72</td>
+                <td><span class="status-badge st-err">🚨 紧急缺货(已推飞书群)</span></td><td>@林运营</td>
+              </tr>
+              <tr>
+                <td><b>SKU-102</b></td><td>加绒德绒打底衫</td><td><b>420 件</b></td><td>35 件/天</td><td>12.0 天</td><td>¥48.55</td><td>1.63</td>
+                <td><span class="status-badge st-ok">✅ 库存健康</span></td><td>@张采买</td>
+              </tr>
+              <tr>
+                <td><b>SKU-103</b></td><td>复古灯芯绒阔腿裤</td><td><b>95 件</b></td><td>22 件/天</td><td style="color:#d97706;font-weight:800;">4.3 天</td><td>¥76.55</td><td>1.69</td>
+                <td><span class="status-badge st-warn">⚠ 低于安全线·建议补单</span></td><td>@林运营</td>
+              </tr>
+              <tr>
+                <td><b>SKU-104</b></td><td>羊羔毛保暖围巾</td><td><b>610 件</b></td><td>41 件/天</td><td>14.9 天</td><td>¥37.05</td><td>1.59</td>
+                <td><span class="status-badge st-ok">✅ 库存健康</span></td><td>@陈直播</td>
+              </tr>
+              <tr>
+                <td><b>SKU-105</b></td><td>恒温USB桌面暖手宝</td><td><b>44 件</b></td><td>19 件/天</td><td style="color:#dc2626;font-weight:800;">2.3 天</td><td>¥49.66</td><td>1.79</td>
+                <td><span class="status-badge st-err">🚨 紧急缺货(已推飞书群)</span></td><td>@张采买</td>
+              </tr>
+              <tr>
+                <td><b>SKU-106</b></td><td>加厚摇粒绒卫衣</td><td><b>285 件</b></td><td>28 件/天</td><td>10.2 天</td><td>¥64.20</td><td>1.68</td>
+                <td><span class="status-badge st-ok">✅ 库存健康</span></td><td>@陈直播</td>
+              </tr>
+              <tr>
+                <td><b>SKU-107</b></td><td>防滑加绒雪地靴</td><td><b>62 件</b></td><td>14 件/天</td><td style="color:#d97706;font-weight:800;">4.4 天</td><td>¥88.40</td><td>1.75</td>
+                <td><span class="status-badge st-warn">⚠ 低于安全线·建议补单</span></td><td>@林运营</td>
+              </tr>
+              <tr>
+                <td><b>SKU-108</b></td><td>针织护耳毛线帽</td><td><b>530 件</b></td><td>33 件/天</td><td>16.1 天</td><td>¥29.80</td><td>1.55</td>
+                <td><span class="status-badge st-ok">✅ 库存健康</span></td><td>@张采买</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>🤖 已配置自动化流程（零人工盯盘）</span></div>
+        <div class="flow-card">
+          <div class="flow-step">⚡ 流程 1：低库存自动 @采购负责人</div>
+          <div class="flow-desc">触发条件：当「可售天数 &lt; 3天」自动触发<br/>执行动作：向【供应链群】发送预警卡片并生成采购审批单。</div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-step">⚡ 流程 2：每日 21:00 经营利润日报推送</div>
+          <div class="flow-desc">触发条件：每日定时汇总各店铺当日订单与投流<br/>执行动作：自动向老板发送【GMV / 净利 / ROI 排行卡片】。</div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-step">⚡ 流程 3：达人寄样超 5 天未履约提醒</div>
+          <div class="flow-desc">触发条件：寄样签收满 5 天且「视频链接」为空<br/>执行动作：自动提醒对应媒介专员跟进催片。</div>
+        </div>
+        <div class="bot-alert">
+          <b>📢 飞书机器人实时播报预览：</b><br/>
+          【库存告警】<code>SKU-101 轻量防风冲锋衣</code> 当前仅剩 <b>38 件</b>，按近 7 日销量仅够卖 <b>1.6 天</b>！请 @张采买 今日内安排补货 300 件。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const rows = [
+      { date: '2026-11-24', ch: '抖音直播', name: '轻量防风冲锋衣', price: 199, cost: 68, ship: 5.5, fee: 0.05, qty: 46, ret: 5, ad: 1850 },
+      { date: '2026-11-25', ch: '小红书店铺', name: '复古灯芯绒阔腿裤', price: 129, cost: 41, ship: 5.0, fee: 0.05, qty: 52, ret: 4, ad: 1200 },
+      { date: '2026-11-26', ch: '淘宝搜索', name: '加绒德绒打底衫', price: 79, cost: 22, ship: 4.5, fee: 0.05, qty: 68, ret: 4, ad: 780 },
+      { date: '2026-11-27', ch: '抖音直播', name: '轻量防风冲锋衣', price: 199, cost: 68, ship: 5.5, fee: 0.05, qty: 38, ret: 6, ad: 1450 },
+      { date: '2026-11-28', ch: '拼多多', name: '恒温USB桌面暖手宝', price: 89, cost: 29, ship: 5.0, fee: 0.06, qty: 64, ret: 5, ad: 960 },
+      { date: '2026-11-29', ch: '小红书店铺', name: '羊羔毛保暖围巾', price: 59, cost: 15, ship: 4.0, fee: 0.05, qty: 75, ret: 3, ad: 620 },
+      { date: '2026-11-30', ch: '抖音直播', name: '复古灯芯绒阔腿裤', price: 129, cost: 41, ship: 5.0, fee: 0.05, qty: 58, ret: 7, ad: 1680 },
+      { date: '2026-12-01', ch: '淘宝搜索', name: '轻量防风冲锋衣', price: 199, cost: 68, ship: 5.5, fee: 0.05, qty: 44, ret: 3, ad: 1100 }
+    ];
+
+    function calcRow(r) {
+      const eff = r.qty - r.ret;
+      const gmv = eff * r.price;
+      const goodsShip = eff * r.cost + r.qty * r.ship;
+      const comm = gmv * r.fee;
+      const profit = gmv - goodsShip - comm - r.ad;
+      const roi = r.ad > 0 ? gmv / r.ad : 0;
+      return { eff, gmv, goodsShip, comm, profit, roi };
+    }
+
+    function fmtMoney(n) {
+      const sign = n < 0 ? '-' : '';
+      return `${sign}¥${Math.abs(n).toLocaleString('zh-CN', { maximumFractionDigits: 0 })}`;
+    }
+
+    function renderAll(highlightIdx = -1) {
+      const tbody = document.getElementById('orderTbody');
+      tbody.innerHTML = '';
+      let totGmv = 0, totCost = 0, totComm = 0, totAd = 0, totProfit = 0, lossDays = 0;
+      const byCh = { '抖音直播': { gmv: 0, profit: 0 }, '小红书店铺': { gmv: 0, profit: 0 }, '淘宝搜索': { gmv: 0, profit: 0 }, '拼多多': { gmv: 0, profit: 0 } };
+
+      rows.forEach((r, idx) => {
+        const c = calcRow(r);
+        totGmv += c.gmv; totCost += c.goodsShip; totComm += c.comm; totAd += r.ad; totProfit += c.profit;
+        if (c.profit < 0) lossDays++;
+        byCh[r.ch].gmv += c.gmv;
+        byCh[r.ch].profit += c.profit;
+
+        const tr = document.createElement('tr');
+        if (c.profit < 0) tr.className = 'loss-row';
+        else if (c.profit > 2200) tr.className = 'hot-row';
+
+        const statusHtml = c.profit < 0 ? '⚠ 亏损预警' : (c.profit > 2200 ? '🔥 高利爆单' : '✅ 正常盈利');
+        tr.innerHTML = `
+          <td>${r.date.slice(5)}</td>
+          <td>${r.ch}</td>
+          <td style="text-align:left;font-weight:600;">${r.name}</td>
+          <td>${r.qty} / <span style="color:#dc2626">${r.ret}</span></td>
+          <td>${fmtMoney(c.gmv)}</td>
+          <td>${fmtMoney(c.goodsShip)}</td>
+          <td><input class="edit-input ${c.profit < 0 ? 'danger' : ''}" id="ad_${idx}" type="number" value="${r.ad}" onchange="updateAd(${idx}, this.value)" /></td>
+          <td class="profit-cell" style="font-weight:800;">${fmtMoney(c.profit)}</td>
+          <td>${c.roi.toFixed(2)}</td>
+          <td>${statusHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('kpiGmv').textContent = fmtMoney(totGmv);
+      document.getElementById('kpiProfit').textContent = fmtMoney(totProfit);
+      document.getElementById('kpiMargin').textContent = `${((totProfit / totGmv) * 100).toFixed(1)}%`;
+      document.getElementById('kpiRoi').textContent = (totGmv / totAd).toFixed(2);
+      document.getElementById('kpiLossDays').textContent = `${lossDays} 天`;
+
+      if (highlightIdx >= 0) {
+        document.getElementById('cardLoss').classList.add('flash');
+        document.getElementById('cardProfit').classList.add('flash');
+        setTimeout(() => {
+          document.getElementById('cardLoss').classList.remove('flash');
+          document.getElementById('cardProfit').classList.remove('flash');
+        }, 700);
+      }
+
+      drawBarChart(byCh);
+      drawPieChart(totCost, totAd, totComm, Math.max(0, totProfit));
+    }
+
+    window.updateAd = function(idx, val) {
+      rows[idx].ad = Math.max(0, parseFloat(val) || 0);
+      renderAll(idx);
+    };
+
+    window.switchView = function(name) {
+      document.getElementById('viewExcel').classList.toggle('active', name === 'excel');
+      document.getElementById('viewFeishu').classList.toggle('active', name === 'feishu');
+      document.getElementById('tabExcel').classList.toggle('active', name === 'excel');
+      document.getElementById('tabFeishu').classList.toggle('active', name === 'feishu');
+      if (name === 'excel') renderAll(-1);
+    };
+
+    function drawBarChart(byCh) {
+      const canvas = document.getElementById('barCanvas');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(200, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(140, Math.floor(rect.height * dpr));
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const w = rect.width, h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const keys = Object.keys(byCh);
+      const maxVal = Math.max(...keys.map(k => byCh[k].gmv), 1000) * 1.18;
+      const padL = 46, padR = 16, padT = 24, padB = 28;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+
+      // Grid
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.fillStyle = '#64748b';
+      ctx.font = '10px "Microsoft YaHei", sans-serif';
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (plotH * i) / 4;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        const v = Math.round(maxVal * (1 - i / 4));
+        ctx.fillText(`¥${(v/1000).toFixed(0)}k`, 4, y + 4);
+      }
+
+      const groupW = plotW / keys.length;
+      const barW = Math.min(26, groupW * 0.28);
+      keys.forEach((k, i) => {
+        const cx = padL + groupW * (i + 0.5);
+        const gH = (byCh[k].gmv / maxVal) * plotH;
+        const pH = (Math.max(0, byCh[k].profit) / maxVal) * plotH;
+
+        ctx.fillStyle = '#0284c7';
+        ctx.fillRect(cx - barW - 2, padT + plotH - gH, barW, gH);
+
+        ctx.fillStyle = byCh[k].profit < 0 ? '#dc2626' : '#059669';
+        ctx.fillRect(cx + 2, padT + plotH - pH, barW, pH);
+
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'bold 11px "Microsoft YaHei", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(k, cx, h - 8);
+        ctx.font = '10px system-ui';
+        ctx.fillStyle = byCh[k].profit < 0 ? '#dc2626' : '#059669';
+        ctx.fillText(fmtMoney(byCh[k].profit), cx + barW / 2 + 2, padT + plotH - pH - 5);
+      });
+      ctx.textAlign = 'left';
+      // Legend
+      ctx.fillStyle = '#0284c7'; ctx.fillRect(w - 135, 6, 10, 10);
+      ctx.fillStyle = '#334155'; ctx.font = '11px "Microsoft YaHei"'; ctx.fillText('GMV', w - 121, 15);
+      ctx.fillStyle = '#059669'; ctx.fillRect(w - 75, 6, 10, 10);
+      ctx.fillStyle = '#334155'; ctx.fillText('净利润', w - 61, 15);
+    }
+
+    function drawPieChart(cost, ad, comm, profit) {
+      const canvas = document.getElementById('pieCanvas');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(200, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(140, Math.floor(rect.height * dpr));
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const w = rect.width, h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const items = [
+        { lbl: '货品+快递', val: cost, color: '#3b82f6' },
+        { lbl: '广告投流', val: ad, color: '#f59e0b' },
+        { lbl: '平台佣金', val: comm, color: '#8b5cf6' },
+        { lbl: '真实净利', val: profit, color: '#10b981' }
+      ];
+      const total = items.reduce((s, it) => s + it.val, 0) || 1;
+      const cx = w * 0.34, cy = h * 0.52, r = Math.min(w * 0.26, h * 0.41);
+      let start = -Math.PI / 2;
+
+      items.forEach((it, idx) => {
+        const ang = (it.val / total) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, start + ang);
+        ctx.closePath();
+        ctx.fillStyle = it.color;
+        ctx.fill();
+        start += ang;
+
+        const ly = 28 + idx * 30;
+        const lx = w * 0.64;
+        ctx.fillStyle = it.color;
+        ctx.fillRect(lx, ly, 12, 12);
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
+        ctx.fillText(`${it.lbl} ${((it.val / total) * 100).toFixed(1)}%`, lx + 18, ly + 11);
+      });
+
+      // Donut hole
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 0.52, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 13px "Microsoft YaHei", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('净利率', cx, cy - 4);
+      ctx.fillStyle = '#059669';
+      ctx.font = 'bold 16px "Microsoft YaHei", sans-serif';
+      ctx.fillText(`${((profit / total) * 100).toFixed(1)}%`, cx, cy + 16);
+      ctx.textAlign = 'left';
+    }
+
+    window.addEventListener('resize', () => renderAll(-1));
+    renderAll(-1);
+  </script>
+</body>
+</html>

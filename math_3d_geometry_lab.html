@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>高中数学公开课 · 3D 立体几何与截面展开交互实验室（离线大屏版）</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #f59e0b;
+      --accent3: #34d399;
+      --danger: #fb7185;
+      --stage: #0b1220;
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --panel: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent2: #d97706;
+      --accent3: #059669;
+      --danger: #e11d48;
+      --stage: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      user-select: none;
+    }
+    header {
+      height: 56px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; }
+    .badge {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 700;
+    }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #0b1220; border-color: var(--accent); }
+    body.light .btn.primary { color: #fff; }
+    .main { flex: 1; display: grid; grid-template-columns: 1fr 340px; min-height: 0; }
+    .stage-col { padding: 14px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+    .kpi-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex-shrink: 0; }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .kpi-lbl { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .kpi-val { font-size: 18px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .kpi-val.c2 { color: var(--accent2); }
+    .kpi-val.c3 { color: var(--accent3); }
+    .kpi-val.c4 { color: var(--danger); }
+    .canvas-wrap {
+      flex: 1;
+      position: relative;
+      background: var(--stage);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 240px;
+    }
+    canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+    canvas:active { cursor: grabbing; }
+    .hint-pill {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      pointer-events: none;
+    }
+    body.light .hint-pill { background: rgba(255,255,255,0.9); color: #1e293b; }
+    .legend {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      pointer-events: none;
+    }
+    body.light .legend { background: rgba(255,255,255,0.92); color: #1e293b; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+    .sidebar {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: rgba(148, 163, 184, 0.04);
+    }
+    .card-title { font-size: 13px; font-weight: 800; color: var(--accent); margin-bottom: 10px; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .shape-btn {
+      padding: 9px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .shape-btn.active, .shape-btn:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+    }
+    .ctrl { margin-bottom: 12px; }
+    .ctrl:last-child { margin-bottom: 0; }
+    .ctrl-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+    .ctrl-val { font-weight: 800; color: var(--accent2); font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; height: 8px; accent-color: var(--accent); cursor: pointer; }
+    .toggle { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 8px; cursor: pointer; }
+    .toggle:last-child { margin-bottom: 0; }
+    .toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .note-box { font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+    .note-box b { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>🧊 3D 立体几何 · 任意截面切割 & 展开交互实验室</span>
+      <span class="badge">纯离线单文件 · 拖拽360°旋转 · 希沃大屏触控</span>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="btnAutoSpin">🔄 自动旋转：开</button>
+      <button class="btn" id="btnPresetHex">✨ 一键切出正六边形截面</button>
+      <button class="btn" id="btnReset">↺ 恢复标准视角</button>
+      <button class="btn" id="btnTheme">☀ 浅色/深色切换</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <div class="stage-col">
+      <div class="kpi-bar">
+        <div class="kpi">
+          <div class="kpi-lbl">当前几何体</div>
+          <div class="kpi-val" id="kpiShape">正方体 (a=4)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">实时截交多边形</div>
+          <div class="kpi-val c4" id="kpiPoly">正六边形 (6 边)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">实时截面面积 S</div>
+          <div class="kpi-val c2" id="kpiArea">0.00</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">几何体表面积 / 体积</div>
+          <div class="kpi-val c3" id="kpiVol">96 / 64</div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="glCanvas"></canvas>
+        <div class="legend">
+          <div><span class="dot" style="background:#38bdf8"></span>立体几何半透明面与可见棱</div>
+          <div><span class="dot" style="background:#fb7185"></span>动态平面截交多边形（实时求交）</div>
+          <div><span class="dot" style="background:#34d399"></span>空间对角线 / 外接球辅助线</div>
+        </div>
+        <div class="hint-pill">🖱 鼠标或手指在画布上任意拖拽即可 360° 自由旋转观察立体截面与顶点标注</div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="card">
+        <div class="card-title">📦 切换高中核心立体几何模型</div>
+        <div class="grid2">
+          <button class="shape-btn active" data-shape="cube">正方体 (经典截面)</button>
+          <button class="shape-btn" data-shape="tetra">正四面体 (空间角)</button>
+          <button class="shape-btn" data-shape="pyramid">正四棱锥 (金字塔)</button>
+          <button class="shape-btn" data-shape="octa">正八面体 (对称体)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔪 任意空间平面切割参数（n·P = d）</div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>截面平移位置 d</span><span class="ctrl-val" id="valD">0.00</span></div>
+          <input type="range" id="slD" min="-1.8" max="1.8" step="0.02" value="0" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>截面方位角 φ</span><span class="ctrl-val" id="valPhi">45°</span></div>
+          <input type="range" id="slPhi" min="0" max="180" step="1" value="45" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>截面倾角 θ</span><span class="ctrl-val" id="valTheta">55°</span></div>
+          <input type="range" id="slTheta" min="0" max="90" step="1" value="55" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>立体缩放比例</span><span class="ctrl-val" id="valZoom">1.00x</span></div>
+          <input type="range" id="slZoom" min="0.6" max="1.5" step="0.05" value="1.0" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔬 课堂辅助显示图层</div>
+        <label class="toggle"><span>启用动态平面实时切割</span><input type="checkbox" id="chkSlice" checked /></label>
+        <label class="toggle"><span>显示半透明立体表面</span><input type="checkbox" id="chkFaces" checked /></label>
+        <label class="toggle"><span>显示顶点字母标注 (A, B, C...)</span><input type="checkbox" id="chkLabels" checked /></label>
+        <label class="toggle"><span>显示体对角线 / 外接球轮廓</span><input type="checkbox" id="chkAux" checked /></label>
+      </div>
+
+      <div class="card">
+        <div class="card-title">💡 高考高频考点提示</div>
+        <div class="note-box" id="examHint">
+          <b>正方体截面规律：</b>平面最多与正方体的 6 个面相交，因此截面可能是三角形、四边形、五边形或<b>正六边形</b>（当法向量为 (1,1,1) 且过中心 d=0 时截出正六边形，面积为 3√3/2 · a²/2）。
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('glCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const SHAPES = {
+      cube: {
+        name: '正方体 (a=4)',
+        volText: 'S=96 / V=64',
+        scaleFactor: 2, // coords in [-1,1] => side length 2 -> real a=4 => multiply by 2
+        hint: '<b>正方体截面规律：</b>平面最多与 6 个面相交，截面可为三/四/五/正六边形。拖动 d 与倾角 θ，直观验证“过体心且法向量 (1,1,1)”截出完美正六边形！',
+        verts: [
+          [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
+          [-1,-1, 1],[1,-1, 1],[1,1, 1],[-1,1, 1]
+        ],
+        labels: ['A','B','C','D','A₁','B₁','C₁','D₁'],
+        faces: [
+          [0,1,2,3],[4,5,6,7],[0,1,5,4],
+          [2,3,7,6],[0,3,7,4],[1,2,6,5]
+        ],
+        edges: [
+          [0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]
+        ],
+        diag: [0, 6],
+        radius: Math.sqrt(3)
+      },
+      tetra: {
+        name: '正四面体 (a=4√2)',
+        volText: 'S=55.4 / V=21.3',
+        scaleFactor: 2,
+        hint: '<b>正四面体截面规律：</b>仅 4 个面，截面只可能是三角形或四边形；当截平面平行于一组对棱且居中（d=0, θ=0°）时，截出<b>正方形</b>！',
+        verts: [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]],
+        labels: ['P','A','B','C'],
+        faces: [[0,1,2],[0,2,3],[0,3,1],[1,3,2]],
+        edges: [[0,1],[0,2],[0,3],[1,2],[2,3],[3,1]],
+        diag: [0, 1],
+        radius: Math.sqrt(3)
+      },
+      pyramid: {
+        name: '正四棱锥 (底4 高4)',
+        volText: 'S=51.8 / V=21.3',
+        scaleFactor: 2,
+        hint: '<b>正四棱锥截面规律：</b>共 5 个面，截面可为三角形、梯形/矩形或五边形。旋转观察侧面与底面二面角及高线位置！',
+        verts: [[-1,-0.8,-1],[1,-0.8,-1],[1,-0.8,1],[-1,-0.8,1],[0,1.2,0]],
+        labels: ['A','B','C','D','S'],
+        faces: [[0,1,2,3],[0,1,4],[1,2,4],[2,3,4],[3,0,4]],
+        edges: [[0,1],[1,2],[2,3],[3,0],[0,4],[1,4],[2,4],[3,4]],
+        diag: [0, 4],
+        radius: Math.hypot(1, 0.8, 1)
+      },
+      octa: {
+        name: '正八面体 (棱长4)',
+        volText: 'S=55.4 / V=30.2',
+        scaleFactor: 2,
+        hint: '<b>正八面体截面规律：</b>由 8 个等边三角形围成，具有极高对称性，中心斜截亦可出现正六边形！',
+        verts: [[0,1.41,0],[1.41,0,0],[0,0,1.41],[-1.41,0,0],[0,0,-1.41],[0,-1.41,0]],
+        labels: ['P','A','B','C','D','Q'],
+        faces: [
+          [0,1,2],[0,2,3],[0,3,4],[0,4,1],
+          [5,2,1],[5,3,2],[5,4,3],[5,1,4]
+        ],
+        edges: [
+          [0,1],[0,2],[0,3],[0,4],[5,1],[5,2],[5,3],[5,4],[1,2],[2,3],[3,4],[4,1]
+        ],
+        diag: [0, 5],
+        radius: 1.41
+      }
+    };
+
+    const st = {
+      shape: 'cube',
+      rotX: -0.45,
+      rotY: 0.65,
+      autoSpin: true,
+      d: 0.0,
+      phi: 45,
+      theta: 55,
+      zoom: 1.0,
+      showSlice: true,
+      showFaces: true,
+      showLabels: true,
+      showAux: true,
+      dragging: false,
+      lastX: 0,
+      lastY: 0
+    };
+
+    function getNormal() {
+      const p = (st.phi * Math.PI) / 180;
+      const t = (st.theta * Math.PI) / 180;
+      return [Math.sin(t) * Math.cos(p), Math.cos(t), Math.sin(t) * Math.sin(p)];
+    }
+
+    function dot(a, b) { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
+    function sub(a, b) { return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }
+    function cross(a, b) { return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; }
+    function norm(a) { const l = Math.hypot(a[0],a[1],a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; }
+
+    function rotatePt(pt) {
+      const [x, y, z] = pt;
+      const cy = Math.cos(st.rotY), sy = Math.sin(st.rotY);
+      const x1 = x * cy + z * sy;
+      const z1 = -x * sy + z * cy;
+      const cx = Math.cos(st.rotX), sx = Math.sin(st.rotX);
+      const y2 = y * cx - z1 * sx;
+      const z2 = y * sx + z1 * cx;
+      return [x1, y2, z2];
+    }
+
+    function project(pt, w, h) {
+      const [x, y, z] = rotatePt(pt);
+      const fov = 5.4;
+      const sc = Math.min(w, h) * 0.25 * st.zoom * (fov / (fov - z));
+      return { x: w / 2 + x * sc, y: h / 2 - y * sc, z };
+    }
+
+    function computeSlice(shape) {
+      const n = getNormal();
+      const d = st.d;
+      const pts = [];
+      const eps = 1e-6;
+      for (const [i, j] of shape.edges) {
+        const a = shape.verts[i], b = shape.verts[j];
+        const da = dot(n, a) - d;
+        const db = dot(n, b) - d;
+        if (Math.abs(da) < eps) pts.push(a);
+        else if (Math.abs(db) < eps) pts.push(b);
+        else if ((da > 0 && db < 0) || (da < 0 && db > 0)) {
+          const t = da / (da - db);
+          pts.push([a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t, a[2] + (b[2]-a[2])*t]);
+        }
+      }
+      // Deduplicate close points
+      const uniq = [];
+      for (const p of pts) {
+        if (!uniq.some(u => Math.hypot(u[0]-p[0], u[1]-p[1], u[2]-p[2]) < 1e-3)) uniq.push(p);
+      }
+      if (uniq.length < 3) return { poly: [], area: 0 };
+
+      // Sort points circularly around centroid in plane
+      const c = uniq.reduce((acc, p) => [acc[0]+p[0], acc[1]+p[1], acc[2]+p[2]], [0,0,0]).map(v => v / uniq.length);
+      const ref = Math.abs(n[0]) < 0.8 ? [1,0,0] : [0,1,0];
+      const uAxis = norm(cross(n, ref));
+      const vAxis = cross(n, uAxis);
+      uniq.sort((p1, p2) => {
+        const d1 = sub(p1, c), d2 = sub(p2, c);
+        return Math.atan2(dot(d1, vAxis), dot(d1, uAxis)) - Math.atan2(dot(d2, vAxis), dot(d2, uAxis));
+      });
+
+      // Compute polygon area in real units
+      let area2 = 0;
+      for (let i = 1; i < uniq.length - 1; i++) {
+        const cr = cross(sub(uniq[i], uniq[0]), sub(uniq[i+1], uniq[0]));
+        area2 += Math.hypot(cr[0], cr[1], cr[2]);
+      }
+      const realArea = 0.5 * area2 * (shape.scaleFactor * shape.scaleFactor);
+      return { poly: uniq, area: realArea };
+    }
+
+    function polyName(n) {
+      if (n < 3) return '未相交 (0 边)';
+      const names = { 3:'三角形', 4:'四边形', 5:'五边形', 6:'六边形', 7:'七边形', 8:'八边形' };
+      return `${names[n] || n + '边形'} (${n} 边)`;
+    }
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(240, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw() {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      const isLight = document.body.classList.contains('light');
+      ctx.clearRect(0, 0, w, h);
+
+      const shape = SHAPES[st.shape];
+      const projV = shape.verts.map(v => project(v, w, h));
+
+      // Circumscribed sphere outline
+      if (st.showAux) {
+        const rPx = Math.min(w, h) * 0.25 * st.zoom * shape.radius * 1.02;
+        ctx.save();
+        ctx.strokeStyle = isLight ? 'rgba(5,150,105,0.22)' : 'rgba(52,211,153,0.2)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.arc(w / 2, h / 2, rPx, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Painter's algorithm for translucent faces
+      if (st.showFaces) {
+        const sortedFaces = shape.faces.map(f => {
+          const avgZ = f.reduce((s, idx) => s + projV[idx].z, 0) / f.length;
+          return { f, avgZ };
+        }).sort((a, b) => a.avgZ - b.avgZ);
+
+        for (const { f, avgZ } of sortedFaces) {
+          ctx.beginPath();
+          f.forEach((idx, i) => {
+            if (i === 0) ctx.moveTo(projV[idx].x, projV[idx].y);
+            else ctx.lineTo(projV[idx].x, projV[idx].y);
+          });
+          ctx.closePath();
+          const alpha = avgZ > 0 ? 0.16 : 0.08;
+          ctx.fillStyle = isLight ? `rgba(2,132,199,${alpha})` : `rgba(56,189,248,${alpha})`;
+          ctx.fill();
+        }
+      }
+
+      // Edges
+      for (const [i, j] of shape.edges) {
+        const a = projV[i], b = projV[j];
+        const avgZ = (a.z + b.z) / 2;
+        ctx.save();
+        ctx.strokeStyle = avgZ >= -0.1
+          ? (isLight ? '#0369a1' : '#38bdf8')
+          : (isLight ? 'rgba(71,85,105,0.45)' : 'rgba(148,163,184,0.4)');
+        ctx.lineWidth = avgZ >= -0.1 ? 2.4 : 1.5;
+        if (avgZ < -0.1) ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Space diagonal
+      if (st.showAux && shape.diag) {
+        const [i, j] = shape.diag;
+        ctx.save();
+        ctx.strokeStyle = isLight ? '#059669' : '#34d399';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(projV[i].x, projV[i].y);
+        ctx.lineTo(projV[j].x, projV[j].y);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Dynamic slicing polygon
+      const slice = st.showSlice ? computeSlice(shape) : { poly: [], area: 0 };
+      document.getElementById('kpiPoly').textContent = st.showSlice ? polyName(slice.poly.length) : '已关闭切割';
+      document.getElementById('kpiArea').textContent = slice.area > 0 ? slice.area.toFixed(2) : '0.00';
+
+      if (slice.poly.length >= 3) {
+        const pSlice = slice.poly.map(pt => project(pt, w, h));
+        ctx.save();
+        ctx.beginPath();
+        pSlice.forEach((p, i) => {
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.closePath();
+        ctx.fillStyle = isLight ? 'rgba(225,29,72,0.28)' : 'rgba(251,113,133,0.34)';
+        ctx.fill();
+        ctx.strokeStyle = isLight ? '#e11d48' : '#fb7185';
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+
+        // Intersection vertices glow
+        for (const p of pSlice) {
+          ctx.beginPath();
+          ctx.fillStyle = '#fb7185';
+          ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Vertex labels
+      if (st.showLabels) {
+        ctx.font = 'bold 14px "Microsoft YaHei", sans-serif';
+        projV.forEach((p, idx) => {
+          ctx.beginPath();
+          ctx.fillStyle = isLight ? '#0284c7' : '#e0f2fe';
+          ctx.arc(p.x, p.y, 3.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = isLight ? '#0f172a' : '#f8fafc';
+          ctx.fillText(shape.labels[idx], p.x + 8, p.y - 6);
+        });
+      }
+    }
+
+    function loop() {
+      if (st.autoSpin && !st.dragging) st.rotY += 0.007;
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    // Mouse & touch drag
+    function startDrag(x, y) { st.dragging = true; st.lastX = x; st.lastY = y; }
+    function moveDrag(x, y) {
+      if (!st.dragging) return;
+      st.rotY += (x - st.lastX) * 0.01;
+      st.rotX += (y - st.lastY) * 0.01;
+      st.rotX = Math.max(-1.45, Math.min(1.45, st.rotX));
+      st.lastX = x; st.lastY = y;
+    }
+    canvas.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+    window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+    window.addEventListener('mouseup', () => { st.dragging = false; });
+    canvas.addEventListener('touchstart', e => { if (e.touches[0]) startDrag(e.touches[0].clientX, e.touches[0].clientY); });
+    canvas.addEventListener('touchmove', e => { if (e.touches[0]) { e.preventDefault(); moveDrag(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
+    canvas.addEventListener('touchend', () => { st.dragging = false; });
+
+    // Bind UI
+    document.querySelectorAll('.shape-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.shape-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        st.shape = btn.dataset.shape;
+        const sh = SHAPES[st.shape];
+        document.getElementById('kpiShape').textContent = sh.name;
+        document.getElementById('kpiVol').textContent = sh.volText;
+        document.getElementById('examHint').innerHTML = sh.hint;
+      });
+    });
+
+    function bindRange(id, key, valId, fmt) {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => {
+        st[key] = parseFloat(el.value);
+        document.getElementById(valId).textContent = fmt(st[key]);
+      });
+    }
+    bindRange('slD', 'd', 'valD', v => v.toFixed(2));
+    bindRange('slPhi', 'phi', 'valPhi', v => `${v}°`);
+    bindRange('slTheta', 'theta', 'valTheta', v => `${v}°`);
+    bindRange('slZoom', 'zoom', 'valZoom', v => `${v.toFixed(2)}x`);
+
+    [['chkSlice','showSlice'],['chkFaces','showFaces'],['chkLabels','showLabels'],['chkAux','showAux']].forEach(([id, k]) => {
+      document.getElementById(id).addEventListener('change', e => { st[k] = e.target.checked; });
+    });
+
+    document.getElementById('btnAutoSpin').addEventListener('click', (e) => {
+      st.autoSpin = !st.autoSpin;
+      e.target.textContent = `🔄 自动旋转：${st.autoSpin ? '开' : '关'}`;
+    });
+    document.getElementById('btnPresetHex').addEventListener('click', () => {
+      document.querySelector('[data-shape="cube"]').click();
+      st.d = 0; st.phi = 45; st.theta = 55;
+      document.getElementById('slD').value = 0; document.getElementById('valD').textContent = '0.00';
+      document.getElementById('slPhi').value = 45; document.getElementById('valPhi').textContent = '45°';
+      document.getElementById('slTheta').value = 55; document.getElementById('valTheta').textContent = '55°';
+    });
+    document.getElementById('btnReset').addEventListener('click', () => { st.rotX = -0.45; st.rotY = 0.65; st.zoom = 1.0; });
+    document.getElementById('btnTheme').addEventListener('click', () => { document.body.classList.toggle('light'); });
+
+    window.addEventListener('resize', resize);
+    resize();
+    loop();
+  </script>
+</body>
+</html>
