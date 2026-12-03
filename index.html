@@ -3,95 +3,233 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>交互式教学课件 & 自动化数据看板 · 在线体验中心</title>
+  <title>敏捷 AI 自动化与交互定制工作室 · 48小时可运行成品交付</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
-      background: linear-gradient(155deg, #0b1220 0%, #172554 50%, #0f172a 100%);
-      color: #f8fafc; min-height: 100vh; padding: 42px 20px;
+      background: #0b1220;
+      color: #f8fafc;
+      line-height: 1.65;
+    }
+    .hero {
+      background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 55%, #0b1220 100%);
+      padding: 64px 20px 54px;
+      border-bottom: 1px solid #1e293b;
+      text-align: center;
     }
     .wrap { max-width: 1140px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 40px; }
     .pill {
       display: inline-block; padding: 6px 16px; border-radius: 999px;
       background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.45);
-      color: #38bdf8; font-size: 13px; font-weight: 700; margin-bottom: 16px;
+      color: #38bdf8; font-size: 13px; font-weight: 800; margin-bottom: 18px;
     }
-    h1 { font-size: 38px; font-weight: 900; line-height: 1.25; margin-bottom: 12px; }
-    .sub { color: #cbd5e1; font-size: 15.5px; max-width: 760px; margin: 0 auto; line-height: 1.65; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    h1 { font-size: clamp(30px, 4.5vw, 48px); font-weight: 900; line-height: 1.2; margin-bottom: 16px; }
+    h1 span { color: #38bdf8; }
+    .hero-sub { color: #cbd5e1; font-size: 16.5px; max-width: 780px; margin: 0 auto 28px; }
+    .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .cta {
+      padding: 13px 26px; border-radius: 10px; font-weight: 800; font-size: 15px;
+      text-decoration: none; transition: transform 0.15s, filter 0.15s;
+    }
+    .cta:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .cta.primary { background: #0284c7; color: #fff; }
+    .cta.secondary { background: rgba(52,211,153,0.16); border: 1.5px solid #34d399; color: #6ee7b7; }
+
+    section { padding: 54px 20px; }
+    .sec-head { text-align: center; margin-bottom: 34px; }
+    .sec-head h2 { font-size: 30px; font-weight: 900; margin-bottom: 8px; }
+    .sec-head p { color: #94a3b8; font-size: 15px; }
+
+    /* Pricing Packages */
+    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .plan {
+      background: #111c33; border: 1px solid #26354f; border-radius: 16px;
+      padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      position: relative;
+    }
+    .plan.featured { border: 2px solid #38bdf8; background: linear-gradient(160deg, #132342, #111c33); box-shadow: 0 20px 50px rgba(2,132,199,0.2); }
+    .hot-tag {
+      position: absolute; top: -13px; right: 20px; background: #f59e0b; color: #0f172a;
+      font-size: 12px; font-weight: 900; padding: 4px 12px; border-radius: 999px;
+    }
+    .plan-name { font-size: 19px; font-weight: 800; color: #f8fafc; margin-bottom: 6px; }
+    .plan-price { font-size: 36px; font-weight: 900; color: #38bdf8; margin-bottom: 6px; }
+    .plan-price span { font-size: 14px; color: #94a3b8; font-weight: 600; }
+    .plan-sla { font-size: 13px; color: #34d399; font-weight: 700; margin-bottom: 12px; }
+    .plan ul { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; color: #cbd5e1; }
+    .plan li::before { content: "✓ "; color: #34d399; font-weight: 900; }
+    .plan-note { font-size: 12px; color: #94a3b8; border-top: 1px solid #26354f; padding-top: 12px; }
+
+    /* Demos */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 18px; }
     .card {
-      background: rgba(30,41,59,0.88); border: 1px solid #334155; border-radius: 16px;
-      padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      background: #142038; border: 1px solid #26354f; border-radius: 14px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
       transition: transform 0.2s, border-color 0.2s;
     }
     .card:hover { transform: translateY(-4px); border-color: #38bdf8; }
-    .tag { display: inline-block; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 6px; margin-bottom: 8px; }
     .t-blue { background: rgba(56,189,248,0.18); color: #38bdf8; }
     .t-pink { background: rgba(251,113,133,0.18); color: #fb7185; }
     .t-amber { background: rgba(245,158,11,0.18); color: #fbbf24; }
     .t-green { background: rgba(52,211,153,0.18); color: #34d399; }
-    .card h2 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
-    .card p { font-size: 13.5px; color: #cbd5e1; line-height: 1.65; }
-    .feats { list-style: none; font-size: 12.5px; color: #94a3b8; display: flex; flex-direction: column; gap: 5px; }
+    .card h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: #cbd5e1; }
     .btn {
-      display: block; text-align: center; padding: 11px 14px; border-radius: 10px;
-      text-decoration: none; font-weight: 800; font-size: 14.5px; background: #0284c7; color: #fff;
+      display: block; text-align: center; padding: 10px 12px; border-radius: 8px;
+      text-decoration: none; font-weight: 800; font-size: 14px; background: #0284c7; color: #fff;
     }
-    .btn:hover { filter: brightness(1.12); }
     .btn.pink { background: #e11d48; }
     .btn.amber { background: #d97706; }
     .btn.green { background: #059669; }
-    footer { text-align: center; margin-top: 44px; color: #64748b; font-size: 13px; }
+
+    /* Rules Box */
+    .rules {
+      background: #111c33; border: 1px solid #26354f; border-radius: 16px;
+      padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;
+    }
+    .rule-item h4 { font-size: 16px; font-weight: 800; color: #38bdf8; margin-bottom: 8px; }
+    .rule-item p { font-size: 13.5px; color: #cbd5e1; }
+    footer { text-align: center; padding: 34px 20px; border-top: 1px solid #1e293b; color: #64748b; font-size: 13px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="pill">单文件纯离线运行 · 希沃大屏触控优化 · 1对1极速定制</div>
-      <h1>交互式公开课课件 & 商业数据看板<br/>在线实操演示厅</h1>
-      <p class="sub">以下 4 款作品均为真实可交互成品，手机、电脑与教室电子白板直接点开即可拖拽试玩。承接中小学物理/数学/化学公开课交互课件定制、Excel/VBA 财务利润看板、飞书多维表格业务系统及 LaTeX 期刊排版。</p>
-    </header>
-    <div class="grid">
-      <div class="card">
-        <div>
-          <span class="tag t-blue">高中物理公开课</span>
-          <h2>🎯 平抛与斜抛运动实验室</h2>
-          <p>支持 30°/45°/60° 互余角同屏轨迹对比、频闪等距投影、实时 vx/vy 速度矢量分解、月球重力对比与浅色投影模式一键切换。</p>
-        </div>
-        <ul class="feats"><li>✓ 单文件离线双击秒开</li><li>✓ 慢放时间轴 + 导出实验 CSV</li></ul>
-        <a class="btn" href="./physics_projectile_lab.html">▶ 立即在线体验</a>
-      </div>
-      <div class="card">
-        <div>
-          <span class="tag t-pink">高中数学 3D 空间</span>
-          <h2>🧊 3D 立体几何动态截面实验室</h2>
-          <p>360° 自由旋转正方体、正四面体、正四棱锥、正八面体；滑动任意平面参数实时切出正六边形并计算截面面积。</p>
-        </div>
-        <ul class="feats"><li>✓ 零依赖，希沃白板触控丝滑</li><li>✓ 体对角线 + 外接球 + 顶点标注</li></ul>
-        <a class="btn pink" href="./math_3d_geometry_lab.html">▶ 立即在线体验</a>
-      </div>
-      <div class="card">
-        <div>
-          <span class="tag t-amber">初中物理王牌课题</span>
-          <h2>🔦 凸透镜成像规律光路实验室</h2>
-          <p>直接拖拽发光蜡烛实时追踪三条特殊光线，一键切换照相机/等大/投影仪/不成像/放大镜 5 大场景及凸/凹透镜对比。</p>
-        </div>
-        <ul class="feats"><li>✓ 严格精确 1/f = 1/u + 1/v</li><li>✓ 实像/虚像反向延长线清晰区分</li></ul>
-        <a class="btn amber" href="./optics_lens_lab.html">▶ 立即在线体验</a>
-      </div>
-      <div class="card">
-        <div>
-          <span class="tag t-green">电商 / 财务 / 小微团队</span>
-          <h2>📊 电商利润预警 & 飞书多维表格</h2>
-          <p>自动扣除退货快递损、平台扣点与广告投流，实时修改投流费瞬间触发亏损标红预警；附飞书进销存缺货群播报视图。</p>
-        </div>
-        <ul class="feats"><li>✓ Excel / WPS 公式 VBA 交付</li><li>✓ 飞书多维表格 + 群机器人提醒</li></ul>
-        <a class="btn green" href="./dashboard_live_demo.html">▶ 立即在线体验</a>
+  <div class="hero">
+    <div class="wrap">
+      <div class="pill">48 小时极速交付 · 先看可交互真实 Demo · 闲鱼官方平台担保</div>
+      <h1>帮中小团队、电商与教研老师<br/>把重复苦活变成<span>一键自动化成品</span></h1>
+      <p class="hero-sub">专注 3 类高 ROI 敏捷交付：中小企业「飞书多维表格 + Dify AI 自动化工作流」、财务/电商「Excel VBA 自动对账与亏损预警看板」、中小学公开课「单文件离线 3D/物理交互课件」。拒绝外包公司冗长扯皮，明码标价、快速跑通上线。</p>
+      <div class="cta-row">
+        <a class="cta primary" href="#packages">查看 3 档透明交付套餐</a>
+        <a class="cta secondary" href="#demos">▶ 免费在线试玩 4 款实操成品</a>
       </div>
     </div>
-    <footer><p>Interactive Lab Studio · 原创可交互展示大厅 · 支持按教案或业务表格 1 对 1 定制交付</p></footer>
   </div>
+
+  <section id="demos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>真实可交互成品演示厅（直接点开试玩）</h2>
+        <p>所有 Demo 均为原创零依赖成品，手机、电脑与教室希沃白板均可流畅拖拽体验</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="tag t-green">电商 / 财务 / 企业老板</span>
+            <h3>📊 电商利润预警 & 飞书看板</h3>
+            <p>自动扣除退货快递损、平台佣金与广告投流，实改投流费瞬间标红预警；附飞书进销存缺货自动播报。</p>
+          </div>
+          <a class="btn green" href="./dashboard_live_demo.html">▶ 在线体验利润看板</a>
+        </div>
+        <div class="card">
+          <div>
+            <span class="tag t-blue">高中物理公开课</span>
+            <h3>🎯 平抛与斜抛运动实验室</h3>
+            <p>30°/45°/60° 互余角同屏轨迹对比、频闪投影、实时 vx/vy 矢量分解、月球重力对比与投影白底模式。</p>
+          </div>
+          <a class="btn" href="./physics_projectile_lab.html">▶ 在线体验物理实验</a>
+        </div>
+        <div class="card">
+          <div>
+            <span class="tag t-pink">高中数学 3D 立体几何</span>
+            <h3>🧊 3D 立体几何动态截面实验室</h3>
+            <p>360° 拖拽旋转正方体/四面体/四棱锥/八面体，滑动任意空间平面实时切出正六边形并计算截面面积。</p>
+          </div>
+          <a class="btn pink" href="./math_3d_geometry_lab.html">▶ 在线体验 3D 截面</a>
+        </div>
+        <div class="card">
+          <div>
+            <span class="tag t-amber">初中物理王牌课题</span>
+            <h3>🔦 凸透镜成像规律光路实验室</h3>
+            <p>拖拽发光蜡烛实时追踪三条特殊光线，一键切换照相机/等大/投影仪/不成像/放大镜及凸/凹透镜模式。</p>
+          </div>
+          <a class="btn amber" href="./optics_lens_lab.html">▶ 在线体验光路实验</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages" style="background:#0e172a;border-top:1px solid #1e293b;border-bottom:1px solid #1e293b;">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>3 档明码标价产品化交付套餐（零隐藏收费）</h2>
+        <p>所有需求先看脱敏样例免费评估，确认功能清单后走闲鱼平台担保或 50% 定金开工</p>
+      </div>
+      <div class="pricing">
+        <div class="plan">
+          <div>
+            <div class="plan-name">⚡ 敏捷单点交付包</div>
+            <div class="plan-price">¥199 ~ ¥499 <span>/ 项</span></div>
+            <div class="plan-sla">⏱ 24 - 48 小时极速交付</div>
+            <ul>
+              <li>单节公开课全套 HTML5 交互课件 + 1 页教学互动导学案</li>
+              <li>Excel/WPS 复杂公式、多表合并、VBA 一键汇总与财务对账看板</li>
+              <li>Overleaf / IEEE / Elsevier LaTeX 红字报错急修与三线表精排</li>
+              <li>交付前提供完整实操录屏预览 + 含 2 次免费微调</li>
+            </ul>
+          </div>
+          <div class="plan-note">适合：一线教师公开课、财务/电商运营提效、硕博期刊投稿排版。</div>
+        </div>
+
+        <div class="plan featured">
+          <div class="hot-tag">🔥 企业主 / 团队最常选</div>
+          <div>
+            <div class="plan-name">🚀 48-72小时自动化工作流包</div>
+            <div class="plan-price">¥1,999 ~ ¥2,999 <span>/ 套</span></div>
+            <div class="plan-sla">⏱ 2 - 4 天完整落地交付</div>
+            <ul>
+              <li>飞书多维表格全套业务系统（进销存 + 达人CRM + 直播利润看板）</li>
+              <li>对接 Dify / 大模型 API 实现选品分析、文案批量生成与自动回写</li>
+              <li>配置飞书群机器人自动预警（低库存/亏损/超期未履约自动 @ 负责人）</li>
+              <li>含历史 Excel 数据迁移 + 角色权限隔离 + 团队上手操作文档</li>
+            </ul>
+          </div>
+          <div class="plan-note">对比：花传统 ERP / 外包公司 1/10 的预算，3 天内直接帮团队省掉半个人工。</div>
+        </div>
+
+        <div class="plan">
+          <div>
+            <div class="plan-name">🏗 轻量全栈 / AI 工具 MVP 原型</div>
+            <div class="plan-price">¥4,800 ~ ¥6,800 <span>/ 项目</span></div>
+            <div class="plan-sla">⏱ 5 - 7 天上线可运营版本</div>
+            <ul>
+              <li>定制 Web 工具站 / 企业官网 / 外贸独立站 / 浏览器效率插件</li>
+              <li>Python / Node.js 后端接口、定时数据抓取同步或私有 AI Agent 部署</li>
+              <li>全套源码归属甲方 + 云服务器/Cloudflare 部署上线 + 交接文档</li>
+              <li>支持分阶段里程碑验收（30% 定金 + 演示验收 40% + 上线尾款 30%）</li>
+            </ul>
+          </div>
+          <div class="plan-note">适合：独立创业者 MVP 验证、中小企业定制内部效率工具。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>透明交易流程与服务边界（拒绝扯皮）</h2>
+      </div>
+      <div class="rules">
+        <div class="rule-item">
+          <h4>1. 先发脱敏样例，10 分钟给明确清单</h4>
+          <p>发来您现有的 Excel 表、教案或需求草图，我们书面列出包含的字段/功能点、工期与一口价，双方确认一致再开工。</p>
+        </div>
+        <div class="rule-item">
+          <h4>2. 担保交易 / 定金制，先验收演示再交尾款</h4>
+          <p>支持闲鱼平台担保拍单（搜闲鱼号 <code>xy310866988251</code>）或分期对公/个人预付定金；交付前发完整录屏演示，确认无误发全套无水印源文件。</p>
+        </div>
+        <div class="rule-item">
+          <h4>3. 合规底线（不接以下需求）</h4>
+          <p>不接任何违法违规灰产、未授权数据爬取、学术代写/作弊及无明确预算的免费完整试稿。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Interactive Lab & Automation Studio · GitHub: Sealkeeper · 全部 Demo 均可点击上方卡片实时体验</p>
+  </footer>
 </body>
 </html>
