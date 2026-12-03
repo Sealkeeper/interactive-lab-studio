@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Self-Hosted AI Ops & Zero-Dep MCP Production Kit — $29 One-Time</title>
+  <style>
+    :root { --bg:#070b14; --panel:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#22c55e; --blue:#38bdf8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:Inter,system-ui,-apple-system,sans-serif; background:radial-gradient(circle at 70% 0%,#0f2922 0%,var(--bg) 45%); color:var(--text); line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:44px 20px 64px; }
+    .pill { display:inline-block; padding:5px 14px; border-radius:999px; background:rgba(34,197,94,0.14); border:1px solid rgba(34,197,94,0.4); color:#4ade80; font-size:12.5px; font-weight:800; margin-bottom:16px; }
+    h1 { font-size:clamp(30px,5vw,50px); font-weight:900; line-height:1.12; letter-spacing:-0.8px; margin-bottom:14px; }
+    .sub { font-size:17px; color:var(--muted); max-width:740px; margin-bottom:26px; }
+    .cta-box { display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-bottom:44px; }
+    .btn { padding:14px 26px; border-radius:10px; font-size:16px; font-weight:900; text-decoration:none; cursor:pointer; border:none; display:inline-block; }
+    .btn.buy { background:linear-gradient(90deg,#16a34a,#10b981); color:#04150c; box-shadow:0 12px 32px rgba(16,185,129,0.28); }
+    .btn.sec { background:var(--panel); color:var(--text); border:1px solid var(--border); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(275px,1fr)); gap:16px; margin-bottom:38px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    .card h3 { font-size:17px; font-weight:800; margin-bottom:8px; color:#e2e8f0; }
+    .card p { font-size:13.5px; color:var(--muted); }
+    .tag { font-size:11.5px; font-weight:800; color:var(--blue); margin-bottom:6px; display:block; text-transform:uppercase; letter-spacing:0.6px; }
+    pre { background:#050811; border:1px solid var(--border); border-radius:12px; padding:16px; color:#7dd3fc; font-size:12.5px; overflow-x:auto; margin-bottom:34px; }
+    .price-card { background:linear-gradient(155deg,#112620,#0f172a); border:2px solid #22c55e; border-radius:18px; padding:28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+    footer { text-align:center; color:#64748b; font-size:12.5px; margin-top:42px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="pill">Zero-Bloat Production Docker + Zero-Dep Node.js MCP Boilerplates</span>
+    <h1>Stop wasting weekends debugging Docker HTTPS, Temporal &amp; MCP servers.</h1>
+    <p class="sub">One battle-tested, self-hosted production kit bundling <b>Dify, n8n, Postiz (with Temporal + Caddy auto-HTTPS)</b>, a <b>5-tool Solana CoinGecko MCP Server</b>, and a <b>zero-dependency HMAC Webhook Relay Engine</b>. Buy once, own the code forever—save $600+/yr in cloud subscriptions.</p>
+
+    <div class="cta-box">
+      <a class="btn buy" id="buyTopBtn" href="#checkout">⚡ Get Lifetime Kit — $29 One-Time</a>
+      <a class="btn sec" href="https://github.com/Sealkeeper/tailguard-solana-agent" target="_blank" rel="noopener">Inspect Open-Source MCP Proof ↗</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <span class="tag">01 · Social &amp; Workflow Ops</span>
+        <h3>Postiz + Temporal + Auto-HTTPS</h3>
+        <p>Drop-in <code>docker-compose.yml</code> + Caddyfile solving the #1 self-hosting failure (Temporal worker startup, Postgres 17 + Redis 7.2 healthchecks, and automatic Let's Encrypt TLS).</p>
+      </div>
+      <div class="card">
+        <span class="tag">02 · Automation Backend</span>
+        <h3>n8n + Postgres 16 + Webhook TLS</h3>
+        <p>Pre-wired <code>WEBHOOK_URL</code>, timezone, and Caddy reverse proxy so Slack, Discord, Telegram, and Feishu webhooks succeed on the first run.</p>
+      </div>
+      <div class="card">
+        <span class="tag">03 · Zero-Dep MCP Server</span>
+        <h3>5-Tool Stdio JSON-RPC 2.0 MCP</h3>
+        <p>Plug directly into Claude Desktop, Cursor, or Codex with zero npm dependencies. Includes live CoinGecko Onchain API &amp; Solana Mainnet RPC tooling + automated CI tests.</p>
+      </div>
+      <div class="card">
+        <span class="tag">04 · Real-Time Alerting</span>
+        <h3>Signed Webhook &amp; Keyword Relay</h3>
+        <p>Zero-dependency Node.js 18+ message router with regex include/exclude filters, HMAC-SHA256 signing, and rich interactive alert cards.</p>
+      </div>
+    </div>
+
+    <pre># Verified zero-dependency quickstart included in the bundle:
+git clone &lt;your-bundle&gt; &amp;&amp; cp .env.example .env
+docker compose -f n8n-docker-compose.yml up -d
+node mcp_server.mjs   # Ready for Claude Desktop / Cursor / Codex
+npm test              # Automated live verification suite</pre>
+
+    <div class="price-card" id="checkout">
+      <div>
+        <div style="font-size:13px;color:#4ade80;font-weight:800;text-transform:uppercase;">Indie Developer Commercial License</div>
+        <div style="font-size:42px;font-weight:900;line-height:1.1;margin:6px 0;">$29 <span style="font-size:16px;color:var(--muted);font-weight:600;">one-time · instant ZIP &amp; private repo access</span></div>
+        <div style="font-size:13.5px;color:#cbd5e1;">Processed securely via Creem.io (Global VAT/Tax handled automatically · Commercial usage rights included).</div>
+      </div>
+      <div>
+        <a class="btn buy" id="buyMainBtn" href="https://github.com/Sealkeeper" target="_blank" rel="noopener">Checkout via Creem.io ($29) ↗</a>
+        <div id="checkoutNote" style="font-size:11.5px;color:#94a3b8;margin-top:8px;text-align:center;"></div>
+      </div>
+    </div>
+
+    <footer>Built &amp; maintained by Sealkeeper · Live Solana &amp; MCP engineering demos at <a href="https://sealkeeper.github.io/tailguard-solana-agent/" style="color:var(--blue);text-decoration:none;">TailGuard AI</a></footer>
+  </div>
+
+  <script>
+    // Replace with your live Creem.io product checkout URL (takes 5 seconds once created):
+    const CREEM_CHECKOUT_URL = "";
+    const btns = [document.getElementById("buyTopBtn"), document.getElementById("buyMainBtn")];
+    if (CREEM_CHECKOUT_URL) {
+      btns.forEach(b => { b.href = CREEM_CHECKOUT_URL; b.target = "_blank"; });
+      document.getElementById("checkoutNote").textContent = "Instant digital delivery via Creem.io";
+    } else {
+      document.getElementById("checkoutNote").textContent = "Creem.io checkout activating — GitHub Sponsors / direct inquiry open";
+    }
+  </script>
+</body>
+</html>

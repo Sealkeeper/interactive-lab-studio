@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dify / Ollama 显存方案测算 & 飞书多群自动转发在线演示</title>
+  <style>
+    :root { --bg:#08101e; --panel:#101b30; --panel2:#152440; --border:#25385b; --text:#f8fafc; --muted:#94a3b8; --blue:#38bdf8; --green:#34d399; --amber:#fbbf24; --red:#fb7185; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; background:radial-gradient(circle at top left,#12294d 0%,var(--bg) 48%); color:var(--text); line-height:1.6; }
+    header { padding:16px 24px; border-bottom:1px solid var(--border); background:rgba(16,27,48,0.92); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .back { color:var(--blue); text-decoration:none; font-weight:800; font-size:13.5px; }
+    .wrap { max-width:1180px; margin:24px auto 44px; padding:0 20px; display:flex; flex-direction:column; gap:22px; }
+    .hero { text-align:center; }
+    .hero h1 { font-size:clamp(24px,3.6vw,38px); font-weight:900; margin-bottom:8px; }
+    .hero p { color:var(--muted); font-size:14.5px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+    @media (max-width:900px) { .grid2 { grid-template-columns:1fr; } }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:20px; }
+    .card h2 { font-size:18px; font-weight:900; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .badge { font-size:11.5px; padding:3px 10px; border-radius:999px; background:rgba(52,211,153,0.16); color:var(--green); border:1px solid rgba(52,211,153,0.4); }
+    .field { margin-bottom:12px; }
+    .field label { display:block; font-size:12.5px; color:var(--muted); font-weight:700; margin-bottom:5px; }
+    .input, select, textarea { width:100%; background:#0a1324; border:1px solid var(--border); color:var(--text); padding:10px 12px; border-radius:9px; font-size:13.5px; outline:none; font-family:inherit; }
+    .input:focus, select:focus, textarea:focus { border-color:var(--blue); }
+    .btn { padding:9px 15px; border-radius:9px; border:1px solid var(--border); background:var(--panel2); color:#fff; font-size:13px; font-weight:800; cursor:pointer; }
+    .btn.primary { background:#0284c7; border-color:#0284c7; }
+    .btn.green { background:#059669; border-color:#059669; }
+    .preset-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    .chip { padding:5px 11px; border-radius:999px; border:1px solid var(--border); background:#0c172b; color:#cbd5e1; font-size:12px; font-weight:700; cursor:pointer; }
+    .chip:hover { border-color:var(--blue); color:var(--blue); }
+    .feishu-card { background:#ffffff; color:#1f2329; border-radius:10px; overflow:hidden; box-shadow:0 12px 30px rgba(0,0,0,0.35); margin-top:12px; }
+    .fc-head { padding:10px 14px; color:#fff; font-weight:800; font-size:14px; }
+    .fc-body { padding:13px 14px; font-size:13px; line-height:1.6; }
+    .fc-foot { padding:8px 14px; border-top:1px solid #e5e7eb; font-size:11.5px; color:#646a73; background:#f8fafc; }
+    .result-box { background:#0a1324; border:1px solid var(--border); border-radius:12px; padding:15px; display:flex; flex-direction:column; gap:10px; }
+    .price-tag { font-size:28px; font-weight:900; color:var(--green); }
+    .row-kv { display:flex; justify-content:space-between; border-bottom:1px dashed #243656; padding-bottom:6px; font-size:13.5px; }
+    pre { background:#070d19; border:1px solid var(--border); border-radius:8px; padding:10px; font-size:11.5px; color:#7dd3fc; overflow-x:auto; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back" href="./index.html">← 返回成品演示大厅</a>
+    <div style="font-size:13px;color:var(--muted);">闲鱼官方担保直达账号：<b style="color:#fff;">xy310866988251</b>（先验收再收货）</div>
+  </header>
+
+  <div class="wrap">
+    <div class="hero">
+      <h1>Dify / Ollama 私有部署测算 &amp; 飞书多群自动转发实操演示</h1>
+      <p>所有功能均为自有零依赖源码直接落地交付，您可以先在下方实时测试转发规则与显卡/服务器匹配方案</p>
+    </div>
+
+    <div class="grid2">
+      <!-- Left: Feishu Multi-Group Relay Simulator -->
+      <div class="card">
+        <h2>⚡ 飞书机器人多群转发 &amp; 关键词过滤器 <span class="badge">实测可交互</span></h2>
+        <div class="preset-row">
+          <button class="chip" data-msg="SKU-102 直播间净利率跌至 6.4%，触发亏损红线告警，请运营立即调价！">预设 1：电商亏损告警</button>
+          <button class="chip" data-msg="服务器订单接口返回 502 报错，已连续失败 3 次，需紧急处理！">预设 2：服务器报错推送</button>
+          <button class="chip" data-msg="【测试】大家中午吃什么，这条无关水群消息应当被自动拦截">预设 3：水群拦截测试</button>
+        </div>
+        <div class="field">
+          <label>模拟上游群聊消息内容</label>
+          <textarea id="msgInput" rows="2">SKU-102 直播间净利率跌至 6.4%，触发亏损红线告警，请运营立即调价！</textarea>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="field"><label>命中关键词（逗号分隔）</label><input class="input" id="kwInput" value="亏损,报错,紧急,大单" /></div>
+          <div class="field"><label>屏蔽排除词（正则）</label><input class="input" id="exInput" value="测试|水群" /></div>
+        </div>
+        <button class="btn primary" id="btnSimulateRelay" style="width:100%;">▶ 模拟触发飞书转发引擎</button>
+
+        <div id="relayVerdict" style="margin-top:12px;font-size:13.5px;font-weight:800;"></div>
+        <div id="cardPreview"></div>
+        <pre id="payloadPreview"></pre>
+      </div>
+
+      <!-- Right: Dify / Ollama / RAGFlow Hardware & Quote Configurator -->
+      <div class="card">
+        <h2>🖥 Dify / Ollama / RAGFlow 硬件与报价测算 <span class="badge">防踩坑自测</span></h2>
+        <div class="field">
+          <label>选择您的现有设备或云服务器配置</label>
+          <select id="hwSelect">
+            <option value="cloud_4c8g">云服务器 4核8G（阿里云/腾讯云 Linux）— 团队最常选</option>
+            <option value="cloud_2c4g">云服务器 2核4G（轻量化入门/n8n/OpenClaw）</option>
+            <option value="gpu_8g">本地电脑 6G~8G 显存（RTX 3060/4060 / Mac 16G）</option>
+            <option value="gpu_16g">本地电脑 12G~16G 显存（RTX 4070Ti/4080 / Mac 32G）</option>
+            <option value="gpu_24g">本地工作站 24G+ 显存（RTX 3090/4090 / Mac 64G）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>选择您最核心的落地场景</label>
+          <select id="goalSelect">
+            <option value="dify_rag">Dify 私有化部署 + 企业文档知识库 RAG + HTTPS 域名</option>
+            <option value="ollama_local">DeepSeek / Qwen 本地断网大模型 + Open WebUI 网页端</option>
+            <option value="ragflow_ent">RAGFlow 精准 PDF/表格溯源知识库（数据不出内网）</option>
+            <option value="openclaw_feishu">OpenClaw（养龙虾）+ 飞书长连接机器人 + n8n 自动化</option>
+          </select>
+        </div>
+        <div class="result-box" id="hwResult"></div>
+        <button class="btn green" id="btnCopyOrder" style="width:100%;margin-top:12px;">📋 复制我的配置清单（发闲鱼 xy310866988251 10分钟报一口价）</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function runRelay() {
+      const msg = document.getElementById("msgInput").value.trim();
+      const kws = document.getElementById("kwInput").value.split(/[,，]/).map(s => s.trim()).filter(Boolean);
+      const ex = document.getElementById("exInput").value.trim();
+
+      let matched = true, reason = "通配转发";
+      if (ex && new RegExp(ex, "i").test(msg)) {
+        matched = false; reason = `命中排除正则 /${ex}/，已自动拦截不打扰业务群`;
+      } else if (kws.length) {
+        const hit = kws.find(k => msg.includes(k));
+        if (hit) { matched = true; reason = `精准命中关键词「${hit}」，立即推送高亮告警卡片`; }
+        else { matched = false; reason = "未命中任何设定关键词，静默过滤"; }
+      }
+
+      const vEl = document.getElementById("relayVerdict");
+      vEl.style.color = matched ? "#34d399" : "#fbbf24";
+      vEl.textContent = (matched ? "✅ 转发放行：" : "🛡 已拦截过滤：") + reason;
+
+      const ts = Math.floor(Date.now() / 1000);
+      const cardEl = document.getElementById("cardPreview");
+      const preEl = document.getElementById("payloadPreview");
+      if (matched) {
+        const isRed = /亏损|报错|紧急|502/.test(msg);
+        cardEl.innerHTML = `
+          <div class="feishu-card">
+            <div class="fc-head" style="background:${isRed ? '#d83931' : '#3370ff'};">${isRed ? '🚨 核心业务异常自动告警' : '📩 飞书跨群精准转发消息'}</div>
+            <div class="fc-body">
+              <div><b>来源群聊：</b>运营监控上游群</div>
+              <div><b>触发时间：</b>${new Date().toLocaleString("zh-CN", { hour12: false })}</div>
+              <div style="margin-top:8px;padding:8px 10px;background:#f5f6f7;border-radius:6px;">${msg}</div>
+            </div>
+            <div class="fc-foot">已通过 HMAC-SHA256 签名校验 · 零依赖飞书自动转发引擎推送</div>
+          </div>`;
+        preEl.textContent = JSON.stringify({
+          timestamp: String(ts),
+          sign: "HMAC-SHA256-SIGNED-BASE64",
+          msg_type: "interactive",
+          route: "目标告警群 Webhook",
+          status: "200 OK (code: 0)"
+        }, null, 2);
+      } else {
+        cardEl.innerHTML = "";
+        preEl.textContent = JSON.stringify({ forwarded: false, reason, targetGroupsNotified: 0 }, null, 2);
+      }
+    }
+
+    const HW_MAP = {
+      cloud_4c8g: { label: "云服务器 4核8G", model: "直连 DeepSeek / 通义千问 / OpenAI API（零本地显存压力）", note: "最适合 Dify / RAGFlow / n8n 7×24 团队协作，配 Caddy 自动 HTTPS 证书" },
+      cloud_2c4g: { label: "云服务器 2核4G", model: "直连云端大模型 API", note: "推荐运行 n8n + OpenClaw 飞书长连接机器人；跑 Dify 需调优内存防 OOM" },
+      gpu_8g: { label: "本地 6G–8G 显存", model: "DeepSeek-R1:7B 或 Qwen2.5:7B（Q4 量化，秒出字）", note: "自动迁移模型目录至 D 盘防撑爆 C 盘，配 Open WebUI 离线秒用" },
+      gpu_16g: { label: "本地 12G–16G 显存", model: "DeepSeek-R1:14B 或 Qwen2.5:14B（逻辑推理大幅增强）", note: "流畅兼顾本地 Ollama + RAGFlow 私有文档知识库检索" },
+      gpu_24g: { label: "本地 24G+ 工作站", model: "DeepSeek-R1:32B + bge-m3 中文高精度向量模型", note: "企业内网完全断网级私有 AI 底座，保密文档零外泄" }
+    };
+    const GOAL_MAP = {
+      dify_rag: { name: "Dify 私有化部署 + 知识库 RAG", price: "¥299 ~ ¥999", eta: "当天跑通（复杂工作流 2 天）" },
+      ollama_local: { name: "Ollama + DeepSeek 本地离线部署", price: "¥149 ~ ¥249", eta: "30~60 分钟远程搞定" },
+      ragflow_ent: { name: "RAGFlow 企业私有文档知识库", price: "¥399 ~ ¥899", eta: "当天完成部署与文档测试" },
+      openclaw_feishu: { name: "OpenClaw 飞书长连接 + n8n 自动化", price: "¥199 ~ ¥599", eta: "1~2 小时跑通首条指令" }
+    };
+
+    function updateHw() {
+      const hw = HW_MAP[document.getElementById("hwSelect").value];
+      const goal = GOAL_MAP[document.getElementById("goalSelect").value];
+      document.getElementById("hwResult").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:13px;color:var(--muted);">推荐交付方案</span>
+          <span class="price-tag">${goal.price}</span>
+        </div>
+        <div class="row-kv"><span>目标系统</span><b>${goal.name}</b></div>
+        <div class="row-kv"><span>推荐模型/架构</span><b style="color:var(--blue);text-align:right;max-width:66%;">${hw.model}</b></div>
+        <div class="row-kv"><span>预计交付周期</span><b style="color:var(--amber);">${goal.eta}</b></div>
+        <div style="font-size:12.5px;color:#cbd5e1;background:#122038;padding:10px;border-radius:8px;">💡 工程避坑提示：${hw.note}</div>
+      `;
+    }
+
+    document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+      document.getElementById("msgInput").value = c.dataset.msg;
+      runRelay();
+    }));
+    document.getElementById("btnSimulateRelay").addEventListener("click", runRelay);
+    document.getElementById("hwSelect").addEventListener("change", updateHw);
+    document.getElementById("goalSelect").addEventListener("change", updateHw);
+    document.getElementById("btnCopyOrder").addEventListener("click", (e) => {
+      const hw = HW_MAP[document.getElementById("hwSelect").value];
+      const goal = GOAL_MAP[document.getElementById("goalSelect").value];
+      const text = `你好，我在你的在线演示页测算了方案：\n- 硬件/服务器：${hw.label}\n- 目标需求：${goal.name}（参考区间 ${goal.price}）\n请帮我看下什么时候可以安排部署？`;
+      navigator.clipboard?.writeText(text);
+      e.target.textContent = "✅ 已复制！去闲鱼搜 xy310866988251 粘贴发送即可";
+      setTimeout(() => { e.target.textContent = "📋 复制我的配置清单（发闲鱼 xy310866988251 10分钟报一口价）"; }, 2600);
+    });
+
+    runRelay();
+    updateHw();
+  </script>
+</body>
+</html>
