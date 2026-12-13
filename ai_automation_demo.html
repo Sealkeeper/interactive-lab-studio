@@ -8,16 +8,48 @@
   <style>
     :root { --bg:#08101e; --panel:#101b30; --panel2:#152440; --border:#25385b; --text:#f8fafc; --muted:#94a3b8; --blue:#38bdf8; --green:#34d399; --amber:#fbbf24; --red:#fb7185; --purple:#a78bfa; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; background:radial-gradient(circle at top left,#12294d 0%,var(--bg) 48%); color:var(--text); line-height:1.6; overflow-x:hidden; }
+    html, body { overflow-x:hidden; max-width:100%; }
+    body { font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; background:radial-gradient(circle at top left,#12294d 0%,var(--bg) 48%); color:var(--text); line-height:1.6; }
     header { padding:16px 24px; border-bottom:1px solid var(--border); background:rgba(16,27,48,0.92); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
     .back { color:var(--blue); text-decoration:none; font-weight:800; font-size:13.5px; }
     .nav-pills { display:flex; gap:8px; flex-wrap:wrap; }
     .nav-pill { color:#cbd5e1; text-decoration:none; font-size:12.5px; font-weight:700; padding:4px 10px; border-radius:999px; border:1px solid var(--border); background:#0c172b; }
     .nav-pill:hover { border-color:var(--blue); color:var(--blue); }
-    .wrap { max-width:1180px; margin:24px auto 48px; padding:0 18px; display:flex; flex-direction:column; gap:22px; }
+    .wrap { max-width:1180px; margin:24px auto 48px; padding:0 18px; display:flex; flex-direction:column; gap:22px; width:100%; }
     .hero { text-align:center; }
     .hero h1 { font-size:clamp(22px,3.4vw,36px); font-weight:900; margin-bottom:8px; }
     .hero p { color:var(--muted); font-size:14.5px; }
+
+    /* Compact B2B Engineering Proof Strip */
+    .proof-strip {
+      background:linear-gradient(155deg,#11213d,#0d172a);
+      border:1px solid rgba(56,189,248,0.4); border-radius:16px; padding:18px 20px; min-width:0;
+    }
+    .proof-strip-head {
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;
+    }
+    .proof-strip-head h2 { font-size:16.5px; font-weight:900; margin:0; }
+    .proof-tags { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px; }
+    .proof-tag {
+      font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px;
+      background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.3); color:#bae6fd;
+    }
+    .proof-mini-grid {
+      display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px;
+    }
+    @media (max-width:980px) { .proof-mini-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+    @media (max-width:560px) { .proof-mini-grid { grid-template-columns:minmax(0, 1fr); } }
+    .proof-mini {
+      background:#0a1324; border:1px solid #223557; border-radius:12px; padding:13px;
+      display:flex; flex-direction:column; justify-content:space-between; gap:10px; min-width:0;
+    }
+    .proof-mini h3 { font-size:14px; font-weight:800; color:#f8fafc; margin-bottom:4px; }
+    .proof-mini p { font-size:12px; color:#94a3b8; line-height:1.5; }
+    .proof-mini-links { display:flex; flex-wrap:wrap; gap:8px; font-size:12px; font-weight:800; }
+    .proof-mini-links a { color:var(--blue); text-decoration:none; }
+    .proof-mini-links a.live { color:var(--green); }
+    .proof-mini-links a:hover { text-decoration:underline; }
+
     .grid2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; align-items:start; }
     @media (max-width:900px) { .grid2 { grid-template-columns:minmax(0,1fr); } }
     .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:20px; min-width:0; }
@@ -48,23 +80,84 @@
     @media (max-width:560px) { .inline-2 { grid-template-columns:minmax(0,1fr); } }
     .check-pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
     .check-pill { font-size:12px; padding:4px 10px; border-radius:8px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.3); color:#bae6fd; }
+    footer { text-align:center; padding:24px 16px 36px; border-top:1px solid var(--border); color:#64748b; font-size:12.5px; }
+    .footer-links { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin-top:8px; }
+    .footer-links a { color:var(--blue); text-decoration:none; font-weight:700; }
   </style>
 </head>
 <body>
   <header>
     <a class="back" href="./index.html">← 返回成品演示大厅</a>
     <div class="nav-pills">
+      <a class="nav-pill" href="#proof-strip">2026-12 工程实证</a>
       <a class="nav-pill" href="#feishu-panel">飞书转发演示</a>
       <a class="nav-pill" href="#dify-panel">Dify/Ollama 显存测算</a>
       <a class="nav-pill" href="#vibe-deploy">AI 代码上线 + HTTPS 报价</a>
     </div>
-    <div style="font-size:13px;color:var(--muted);">闲鱼担保直达：<b style="color:#fff;">xy310866988251</b>（先验收再收货）</div>
+    <div style="font-size:13px;color:var(--muted);">支持远程兼职 / 里程碑验收 · 担保号：<b style="color:#fff;">xy310866988251</b></div>
   </header>
 
   <div class="wrap">
     <div class="hero">
       <h1>AI 自动化落地与网站上线 · 透明报价与交互演示台</h1>
-      <p>覆盖闲鱼高口碑刚需：飞书多群自动转发、Dify / Ollama / RAGFlow 私有部署、以及 Cursor / Lovable / Next.js 代码公网 HTTPS 一键上线</p>
+      <p>覆盖企业高频落地刚需：Multi-Agent / MCP 定制、飞书多群自动转发、Dify / Ollama / RAGFlow 私有化部署、以及 Cursor / Next.js / FastAPI 代码公网 HTTPS 一键上线</p>
+    </div>
+
+    <!-- Compact Top Proof Strip -->
+    <div class="proof-strip" id="proof-strip">
+      <div class="proof-strip-head">
+        <h2>🔍 2026-12 真实公网在线工程交付实证（支持远程兼职 / 按里程碑交付）</h2>
+        <span class="badge">全部 HTTP 200 在线可验 · CI 全绿</span>
+      </div>
+      <div class="proof-tags">
+        <span class="proof-tag">Multi-Agent 自主闭环</span>
+        <span class="proof-tag">RAG / Dify / RAGFlow</span>
+        <span class="proof-tag">MCP (Stdio &amp; Streamable HTTP)</span>
+        <span class="proof-tag">TypeScript / Node.js 22</span>
+        <span class="proof-tag">Python / Docker 私有化部署</span>
+      </div>
+      <div class="proof-mini-grid">
+        <div class="proof-mini">
+          <div>
+            <h3>🛡 SentinelRail v2</h3>
+            <p>AI Agent 链上风控金库 + 4 工具零依赖 Stdio MCP · 12 笔真双私钥 TX · 36/36 单测</p>
+          </div>
+          <div class="proof-mini-links">
+            <a class="live" href="https://sealkeeper.github.io/sentinelrail-gno/" target="_blank" rel="noopener">在线体验 ↗</a>
+            <a href="https://github.com/Sealkeeper/sentinelrail-gno" target="_blank" rel="noopener">源码 ↗</a>
+          </div>
+        </div>
+        <div class="proof-mini">
+          <div>
+            <h3>📈 DeltaPulse</h3>
+            <p>React 19 + TS 实时量化对冲面板 · Devnet 7 笔终局 TX · 3 源预言机 Quorum</p>
+          </div>
+          <div class="proof-mini-links">
+            <a class="live" href="https://sealkeeper.github.io/deltapulse-solana-pmamm/" target="_blank" rel="noopener">在线体验 ↗</a>
+            <a href="https://github.com/Sealkeeper/deltapulse-solana-pmamm" target="_blank" rel="noopener">源码 ↗</a>
+          </div>
+        </div>
+        <div class="proof-mini">
+          <div>
+            <h3>⚡ FiberTap</h3>
+            <p>Node 22 零依赖 HTTP-402 / L402 亚美分 AI/API 计费网关 · HMAC 防重放 · 9/9 CI</p>
+          </div>
+          <div class="proof-mini-links">
+            <a class="live" href="https://sealkeeper.github.io/fibertap-ckb-l402/" target="_blank" rel="noopener">在线体验 ↗</a>
+            <a href="https://github.com/Sealkeeper/fibertap-ckb-l402" target="_blank" rel="noopener">源码 ↗</a>
+          </div>
+        </div>
+        <div class="proof-mini">
+          <div>
+            <h3>🤖 GeckoSentinel</h3>
+            <p>30s 自主循环 AI Agent · 零幻觉数据回执问答 · 飞书 / Discord Webhook 告警</p>
+          </div>
+          <div class="proof-mini-links">
+            <a class="live" href="https://sealkeeper.github.io/geckosentinel-solana-agent/" target="_blank" rel="noopener">在线体验 ↗</a>
+            <a href="https://github.com/Sealkeeper/geckosentinel-solana-agent" target="_blank" rel="noopener">源码 ↗</a>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="grid2">
@@ -160,6 +253,18 @@
       </div>
     </div>
   </div>
+
+  <footer>
+    <div>Interactive Lab &amp; Automation Studio · GitHub: Sealkeeper</div>
+    <div class="footer-links">
+      <a href="./index.html">返回演示大厅</a>
+      <a href="https://github.com/Sealkeeper" target="_blank" rel="noopener">GitHub (@Sealkeeper)</a>
+      <a href="./overseas_kit.html">Global Kit ($49/$149)</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+      <a href="./refund.html">Refund</a>
+    </div>
+  </footer>
 
   <script>
     function runRelay() {
