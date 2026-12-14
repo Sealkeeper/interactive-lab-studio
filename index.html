@@ -84,6 +84,12 @@
       min-width: 0; transition: transform 0.2s, border-color 0.2s;
     }
     .proof-card:hover { transform: translateY(-3px); border-color: #38bdf8; }
+    .proof-card.accent-forge {
+      grid-column: 1 / -1;
+      border: 1.5px solid rgba(59,130,246,0.72);
+      background: linear-gradient(135deg, #0d2247 0%, #111d3a 52%, #131736 100%);
+      box-shadow: 0 14px 36px rgba(37,99,235,0.22);
+    }
     .proof-card.accent-geo {
       border: 1.5px solid rgba(16,185,129,0.64);
       background: linear-gradient(145deg, #0b2d2a 0%, #101f36 58%, #0e182d 100%);
@@ -141,6 +147,7 @@
       font-size: 13px; font-weight: 800; color: #e2e8f0;
     }
     .proof-group-label span.sub { font-size: 12px; font-weight: 600; color: #94a3b8; }
+    .p-btn.forge { background: linear-gradient(90deg, #2563eb, #0284c7); }
     .p-btn.geo { background: linear-gradient(90deg, #059669, #0d9488); }
     .p-btn.calm { background: linear-gradient(90deg, #7c3aed, #9333ea); }
     .p-btn.indigo { background: linear-gradient(90deg, #4f46e5, #6366f1); }
@@ -248,9 +255,9 @@
 <body>
   <div class="hero">
     <div class="wrap">
-      <div class="pill">高德空间选址 MCP / 无障碍原生移动端 / AI 可观测与降本 / 系统工程 / 企业 RAG &amp; Dify / 实时语音 AI · 远程兼职与按里程碑交付 · 100% 公网可验</div>
+      <div class="pill">Atlassian Forge &amp; Rovo 护栏 / 高德空间选址 MCP / 无障碍原生移动端 / AI 可观测与降本 / 系统工程 / 企业 RAG &amp; Dify / 实时语音 AI · 远程兼职与按里程碑交付 · 100% 公网可验</div>
       <h1>帮技术团队、创业公司与中小商家<br/>快速落地<span>可验货的 AI Agent 与全栈自动化</span></h1>
-      <p class="hero-sub">专注高 ROI 敏捷工程交付：<b>高德空间智能商业选址 MCP（23/23 CI）</b>、<b>Android Kotlin SmartSpectra 3.5.0 无障碍生理感知减压教练（22/22 CI + 49.1 MiB APK）</b>、<b>Sentry AI Agent 链路追踪与降本（实测 Token -99.65% / 降本 -99.16%）</b>、<b>MoonBit 纯算法安全策略与 SHA-256 审计引擎</b>、<b>企业电商 RAG &amp; Dify 9 节点 DSL 工作流</b>、<b>实时语音 AI 双向桥接</b>与<b>SEC EDGAR 投研 MCP</b>。全部案例满绿 CI、公网在线可验，拒绝外包冗长扯皮。</p>
+      <p class="hero-sub">专注高 ROI 敏捷工程交付：<b>ContextGuard Atlassian Forge + Rovo Agent 跨仓事故影响面与 9 类 SQL DDL 回滚护栏（34/34 CI + 124s HD 视频）</b>、<b>高德空间智能商业选址 MCP（23/23 CI）</b>、<b>Android Kotlin SmartSpectra 3.5.0 无障碍生理感知减压教练（22/22 CI + 49.1 MiB APK）</b>、<b>Sentry AI Agent 链路追踪与降本（实测 Token -99.65% / 降本 -99.16%）</b>、<b>MoonBit 纯算法安全策略与 SHA-256 审计引擎</b>、<b>企业电商 RAG &amp; Dify 9 节点 DSL 工作流</b>、<b>实时语音 AI 双向桥接</b>与<b>SEC EDGAR 投研 MCP</b>。全部案例满绿 CI、公网在线可验，拒绝外包冗长扯皮。</p>
       <div class="cta-row">
         <a class="cta primary" href="#engineering-proof">🔍 查看 2026-12 公网工程实证</a>
         <a class="cta secondary" href="./ai_automation_demo.html">⚙ Dify / 飞书 / 上线报价测算台</a>
@@ -269,6 +276,7 @@
 
       <div class="stack-bar">
         <span class="stack-chip emerald">✓ 支持远程兼职 / 周结 / 按里程碑验收</span>
+        <span class="stack-chip">Atlassian Forge / Rovo Agent / SQL DDL 护栏</span>
         <span class="stack-chip">高德空间选址 MCP / GeoJSON 等时圈</span>
         <span class="stack-chip">Android Kotlin / SmartSpectra 3.5.0</span>
         <span class="stack-chip">Sentry SDK 3.1.0 / AI 降本观测</span>
@@ -280,11 +288,34 @@
       </div>
 
       <div class="proof-group-label">
-        <span>🏢 8 大纯企业级 AI Agent、空间智能、无障碍原生移动与系统工程旗舰（纯非 Web3 · 置顶展示）</span>
-        <span class="sub">高德选址 MCP · CalmPulse 无障碍减压 · Sentry 降本 · MoonBit 安全引擎 · Dify RAG · 实时语音 AI · 美股 MCP · AIGC 漫剧</span>
+        <span>🏢 9 大纯企业级 AI Agent、SRE 事故护栏、空间智能、无障碍原生移动与系统工程旗舰（纯非 Web3 · 置顶展示）</span>
+        <span class="sub">ContextGuard Forge+Rovo · 高德选址 MCP · CalmPulse 无障碍减压 · Sentry 降本 · MoonBit 安全引擎 · Dify RAG · 实时语音 AI · 美股 MCP · AIGC 漫剧</span>
       </div>
 
       <div class="flagship-grid">
+        <div class="proof-card accent-forge">
+          <div>
+            <div class="proof-top">
+              <span class="tag t-blue">🛡️ 企业 SRE 事故护栏 · Atlassian Forge (Node 22) + Rovo Agent · 零外挂 LLM 计费</span>
+              <span class="proof-status hot">● 12-14 最新旗舰 · 34/34 Node 22 CI + 124s HD 视频</span>
+            </div>
+            <h3>🛡️ ContextGuard · Atlassian Forge + Rovo Agent 跨仓事故影响面与 SQL DDL 回滚护栏</h3>
+            <p>跨 Jira 事故单、Confluence 复盘/SOP、Bitbucket PR Diff 与下游服务拓扑的确定性因果影响面分析与安全回滚引擎（CI <code>49269722136</code>）：内置 <b>DFS 环检测自动断环</b>（实测 <code>INV-2194 CRITICAL 92/100</code> 精准断环并拒绝绕过）、<b>9 类破坏性/锁表 SQL DDL 自动拦截</b>（<code>DROP TABLE/COLUMN</code>、<code>TRUNCATE</code>、无 <code>WHERE</code> 删表、非 <code>CONCURRENTLY</code> 索引等），原生集成 <b>4 个 Rovo Agent Actions</b> 与 Jira Issue Panel / Confluence Content Byline 视图，双端 0 报错公网可验。</p>
+            <div class="metric-row">
+              <span class="metric-pill">CI 49269722136 · 34/34 Node 22 PASS</span>
+              <span class="metric-pill">DFS 环检测断环 · INV-2194 CRITICAL 92</span>
+              <span class="metric-pill">9 类破坏性 SQL DDL 自动拦截</span>
+              <span class="metric-pill">4 Rovo Actions + Jira / Confluence 视图</span>
+            </div>
+          </div>
+          <div class="proof-actions">
+            <a class="p-btn forge" href="https://sealkeeper.github.io/contextguard-forge-rovo/" target="_blank" rel="noopener">▶ 在线事故护栏控制台</a>
+            <a class="p-btn sub" href="https://sealkeeper.github.io/contextguard-forge-rovo/demo.html" target="_blank" rel="noopener">🎬 124s HD 演示视频</a>
+            <a class="p-btn sub" href="https://github.com/Sealkeeper/contextguard-forge-rovo" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+            <a class="p-btn sub" href="https://github.com/Sealkeeper/contextguard-forge-rovo/actions/runs/49269722136" target="_blank" rel="noopener">CI 34/34 ↗</a>
+          </div>
+        </div>
+
         <div class="proof-card accent-geo">
           <div>
             <div class="proof-top">
