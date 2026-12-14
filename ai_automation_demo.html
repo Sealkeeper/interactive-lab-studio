@@ -34,6 +34,22 @@
       font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px;
       background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.3); color:#bae6fd;
     }
+    .proof-flagship-grid {
+      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; margin-bottom:12px;
+    }
+    @media (max-width:860px) { .proof-flagship-grid { grid-template-columns:minmax(0, 1fr); } }
+    .proof-flagship {
+      background:linear-gradient(145deg,#0f233f,#0a1529);
+      border:1px solid rgba(56,189,248,0.48); border-radius:12px; padding:13px 14px;
+      display:flex; flex-direction:column; justify-content:space-between; gap:10px; min-width:0;
+    }
+    .proof-flagship.teal { border-color:rgba(45,212,191,0.48); background:linear-gradient(145deg,#0d2633,#0a1529); }
+    .proof-flagship.rose { border-color:rgba(251,113,133,0.48); background:linear-gradient(145deg,#27152e,#0a1529); }
+    .proof-flagship h3 { font-size:14px; font-weight:900; color:#f8fafc; margin-bottom:4px; line-height:1.35; }
+    .proof-flagship p { font-size:12px; color:#cbd5e1; line-height:1.5; }
+    .proof-flagship-tag { font-size:11px; font-weight:800; color:#38bdf8; margin-bottom:4px; display:block; }
+    .proof-flagship.teal .proof-flagship-tag { color:#2dd4bf; }
+    .proof-flagship.rose .proof-flagship-tag { color:#fb7185; }
     .proof-mini-grid {
       display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px;
     }
@@ -114,7 +130,7 @@
   <div class="wrap">
     <div class="hero">
       <h1>AI 自动化落地与网站上线 · 透明报价与交互演示台</h1>
-      <p>覆盖企业高频落地刚需：Multi-Agent / MCP 定制、飞书多群自动转发、Dify / Ollama / RAGFlow 私有化部署、以及 Cursor / Next.js / FastAPI 代码公网 HTTPS 一键上线</p>
+      <p>覆盖企业高频落地刚需：电商 RAG / Dify 9 节点 DSL、SEC EDGAR 美股投研 MCP &amp; Prefect DAG、AIGC 9:16 漫剧制片、飞书多群自动转发、Ollama / RAGFlow 私有化部署与公网 HTTPS 一键上线</p>
     </div>
 
     <!-- Compact Top Proof Strip -->
@@ -124,12 +140,47 @@
         <span class="badge">全部 HTTP 200 在线可验 · CI 全绿</span>
       </div>
       <div class="proof-tags">
+        <span class="proof-tag">Dify 9 节点 DSL / BM25+RRF RAG</span>
+        <span class="proof-tag">Python 3 / SEC EDGAR / Prefect DAG</span>
+        <span class="proof-tag">AIGC 9:16 角色一致性 / I2V SOP</span>
         <span class="proof-tag">实时语音 AI / WebSocket / SSE</span>
-        <span class="proof-tag">Multi-Agent 自主闭环</span>
-        <span class="proof-tag">RAG / Dify / RAGFlow</span>
         <span class="proof-tag">MCP (Stdio &amp; Streamable HTTP)</span>
-        <span class="proof-tag">TypeScript / Node.js 22</span>
-        <span class="proof-tag">Python / Docker 私有化部署</span>
+        <span class="proof-tag">TypeScript / Node.js 22 / Docker 私有化</span>
+      </div>
+      <div class="proof-flagship-grid">
+        <div class="proof-flagship">
+          <div>
+            <span class="proof-flagship-tag">● 12-14 新上线 · Node 22 TS · 20/20 CI</span>
+            <h3>🛒 Commerce RAG &amp; Dify Agent Studio</h3>
+            <p>真实可导入 9 节点 Dify DSL YAML、BM25+RRF 混合检索精准溯源、Prompt Injection 与优惠券防刷双层护栏</p>
+          </div>
+          <div class="proof-mini-links">
+            <a class="live" href="https://sealkeeper.github.io/commerce-rag-agent-studio/" target="_blank" rel="noopener">▶ 在线体验 ↗</a>
+            <a href="https://github.com/Sealkeeper/commerce-rag-agent-studio" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+          </div>
+        </div>
+        <div class="proof-flagship teal">
+          <div>
+            <span class="proof-flagship-tag">● 12-14 新上线 · Python 3 · 14/14 CI</span>
+            <h3>📑 US Equity Research MCP &amp; Prefect Pipeline</h3>
+            <p>零重依赖无 Key 实采 SEC EDGAR AAPL/NVDA/MSFT/TSLA 财报、Prefect 风格 503 重试幂等缓存 DAG 与 4 工具 Stdio MCP</p>
+          </div>
+          <div class="proof-mini-links">
+            <a class="live" href="https://sealkeeper.github.io/us-equity-research-mcp/" target="_blank" rel="noopener">▶ 在线体验 ↗</a>
+            <a href="https://github.com/Sealkeeper/us-equity-research-mcp" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+          </div>
+        </div>
+        <div class="proof-flagship rose">
+          <div>
+            <span class="proof-flagship-tag">● 12-14 新上线 · Nano Banana 9:16 SOP</span>
+            <h3>🎥 Short-Drama AIGC Character Lookbook</h3>
+            <p>Nano Banana 9:16 竖屏 4 镜头跨场景角色一致性样片集 + Prompt 制片规范与 I2V 运镜参数 SOP</p>
+          </div>
+          <div class="proof-mini-links">
+            <a class="live" href="https://sealkeeper.github.io/shortdrama-aigc-lookbook/" target="_blank" rel="noopener">▶ 在线画册 ↗</a>
+            <a href="https://github.com/Sealkeeper/shortdrama-aigc-lookbook" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+          </div>
+        </div>
       </div>
       <div class="proof-voice-banner">
         <div style="min-width:0;flex:1 1 320px;">
@@ -145,7 +196,7 @@
         <div class="proof-mini">
           <div>
             <h3>🛡 SentinelRail v2</h3>
-            <p>AI Agent 链上风控金库 + 4 工具零依赖 Stdio MCP · 12 笔真双私钥 TX · 36/36 单测</p>
+            <p>AI Agent 链上风控金库 + Stdio MCP · f109f1a · 36/36 GnoVM + 4/4 MCP · Onyx-1 容灾回落与主网就绪</p>
           </div>
           <div class="proof-mini-links">
             <a class="live" href="https://sealkeeper.github.io/sentinelrail-gno/" target="_blank" rel="noopener">在线体验 ↗</a>

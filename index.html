@@ -67,6 +67,13 @@
     .proof-grid {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
     }
+    .flagship-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 960px) {
+      .flagship-grid { grid-template-columns: minmax(0, 1fr); }
+    }
     @media (max-width: 820px) {
       .proof-grid { grid-template-columns: minmax(0, 1fr); }
     }
@@ -77,6 +84,21 @@
       min-width: 0; transition: transform 0.2s, border-color 0.2s;
     }
     .proof-card:hover { transform: translateY(-3px); border-color: #38bdf8; }
+    .proof-card.accent-sky {
+      border: 1.5px solid rgba(56,189,248,0.62);
+      background: linear-gradient(145deg, #102644 0%, #111f38 58%, #0e182d 100%);
+      box-shadow: 0 12px 30px rgba(2,132,199,0.14);
+    }
+    .proof-card.accent-teal {
+      border: 1.5px solid rgba(45,212,191,0.58);
+      background: linear-gradient(145deg, #0d2a37 0%, #101f36 58%, #0e182d 100%);
+      box-shadow: 0 12px 30px rgba(20,184,166,0.14);
+    }
+    .proof-card.accent-rose {
+      border: 1.5px solid rgba(251,113,133,0.58);
+      background: linear-gradient(145deg, #2b1530 0%, #151c35 58%, #0e182d 100%);
+      box-shadow: 0 12px 30px rgba(244,63,94,0.14);
+    }
     .proof-card.accent-emerald { border-color: rgba(52,211,153,0.45); }
     .proof-card.accent-blue { border-color: rgba(56,189,248,0.45); }
     .proof-card.accent-amber { border-color: rgba(251,191,36,0.45); }
@@ -91,6 +113,8 @@
       background: rgba(34,211,238,0.18); color: #22d3ee; border: 1px solid rgba(34,211,238,0.5);
     }
     .p-btn.cyan { background: linear-gradient(90deg, #0891b2, #0284c7); }
+    .p-btn.teal { background: linear-gradient(90deg, #0d9488, #059669); }
+    .p-btn.rose { background: linear-gradient(90deg, #e11d48, #db2777); }
     .proof-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
     .proof-status {
       font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
@@ -188,9 +212,9 @@
 <body>
   <div class="hero">
     <div class="wrap">
-      <div class="pill">实时语音 AI / Multi-Agent / RAG / MCP / Docker 私有化落地 · 支持远程兼职与按里程碑交付 · 100% 公网成品可验</div>
+      <div class="pill">企业 RAG &amp; Dify / 金融投研 MCP / AIGC 漫剧制片 / 实时语音 AI / Docker 私有化落地 · 支持远程兼职与按里程碑交付 · 100% 公网成品可验</div>
       <h1>帮技术团队、创业公司与中小商家<br/>快速落地<span>可验货的 AI Agent 与全栈自动化</span></h1>
-      <p class="hero-sub">专注高 ROI 敏捷工程交付：<b>实时语音 AI 双向桥接（WebSocket / G.711↔PCM16 / SSE）</b>、<b>Multi-Agent 自主工作流</b>、<b>Dify / RAGFlow 私有知识库</b>、<b>零依赖 MCP Server</b>、<b>TypeScript / Python 全栈系统与 Docker 自动 HTTPS 私有化部署</b>；同步提供飞书自动化看板与单文件交互课件。全部案例公网在线可交互，拒绝外包公司冗长扯皮。</p>
+      <p class="hero-sub">专注高 ROI 敏捷工程交付：<b>企业电商 RAG &amp; Dify 9 节点 DSL 工作流</b>、<b>SEC EDGAR 美股财报投研 MCP &amp; Python Prefect 流水线</b>、<b>AIGC 9:16 角色一致性漫剧制片 SOP</b>、<b>实时语音 AI 双向桥接（WebSocket / G.711↔PCM16）</b>、<b>Multi-Agent 自主工作流</b>与<b>Docker 自动 HTTPS 私有化部署</b>；同步提供飞书自动化看板与单文件交互课件。全部案例公网在线可交互，拒绝外包公司冗长扯皮。</p>
       <div class="cta-row">
         <a class="cta primary" href="#engineering-proof">🔍 查看 2026-12 公网工程实证</a>
         <a class="cta secondary" href="./ai_automation_demo.html">⚙ Dify / 飞书 / 上线报价测算台</a>
@@ -209,12 +233,77 @@
 
       <div class="stack-bar">
         <span class="stack-chip emerald">✓ 支持远程兼职 / 周结 / 按里程碑验收</span>
+        <span class="stack-chip">Dify 9 节点 DSL / BM25+RRF RAG</span>
+        <span class="stack-chip">Python 3 / SEC EDGAR / Prefect DAG</span>
+        <span class="stack-chip">AIGC 9:16 角色一致性 / I2V SOP</span>
         <span class="stack-chip">实时语音 AI / WebSocket / SSE</span>
-        <span class="stack-chip">Multi-Agent 自主闭环</span>
-        <span class="stack-chip">RAG / Dify / RAGFlow</span>
         <span class="stack-chip">MCP 协议 (Stdio &amp; HTTP)</span>
-        <span class="stack-chip">TypeScript / Node.js 22</span>
-        <span class="stack-chip">Python / Docker 私有化部署</span>
+        <span class="stack-chip">TypeScript / Node.js 22 / Docker 私有化</span>
+      </div>
+
+      <div class="flagship-grid">
+        <div class="proof-card accent-sky">
+          <div>
+            <div class="proof-top">
+              <span class="tag t-blue">🛍 企服 AI · Node 22 TS · Dify DSL</span>
+              <span class="proof-status hot">● 12-14 新上线 · 20/20 CI</span>
+            </div>
+            <h3>🛒 Commerce RAG &amp; Dify Agent Studio</h3>
+            <p>面向电商客服与售后自动化的生产级 RAG 工作台：提供真实可导入的 <code>9</code> 节点 Dify DSL YAML、<code>BM25+RRF</code> 混合检索精准引用溯源，内置 Prompt Injection 注入拦截与优惠券防刷双层护栏。</p>
+            <div class="metric-row">
+              <span class="metric-pill">Node 22 TS · 20/20 CI</span>
+              <span class="metric-pill">真实 9 节点 Dify DSL YAML</span>
+              <span class="metric-pill">BM25+RRF 混合检索溯源</span>
+              <span class="metric-pill">Prompt Injection &amp; 防刷护栏</span>
+            </div>
+          </div>
+          <div class="proof-actions">
+            <a class="p-btn" href="https://sealkeeper.github.io/commerce-rag-agent-studio/" target="_blank" rel="noopener">▶ 在线 RAG 体验台</a>
+            <a class="p-btn sub" href="https://github.com/Sealkeeper/commerce-rag-agent-studio" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+          </div>
+        </div>
+
+        <div class="proof-card accent-teal">
+          <div>
+            <div class="proof-top">
+              <span class="tag t-green">📊 金融投研 · Python 3 · SEC EDGAR</span>
+              <span class="proof-status hot">● 12-14 新上线 · 14/14 CI</span>
+            </div>
+            <h3>📑 US Equity Research MCP &amp; Prefect Pipeline</h3>
+            <p>零重依赖 Python 3 美股投研数据管线与 MCP 服务：无 API Key 实采 SEC EDGAR <code>AAPL/NVDA/MSFT/TSLA</code> 财报，构建 Prefect 风格 <code>503</code> 重试与幂等缓存 DAG，暴露 4 工具 Stdio JSON-RPC 2.0 MCP。</p>
+            <div class="metric-row">
+              <span class="metric-pill">Python 3 零重依赖 · 14/14 CI</span>
+              <span class="metric-pill">无 Key 实采 SEC EDGAR</span>
+              <span class="metric-pill">Prefect 503 重试幂等 DAG</span>
+              <span class="metric-pill">4 工具 Stdio JSON-RPC 2.0</span>
+            </div>
+          </div>
+          <div class="proof-actions">
+            <a class="p-btn teal" href="https://sealkeeper.github.io/us-equity-research-mcp/" target="_blank" rel="noopener">▶ 在线投研看板</a>
+            <a class="p-btn sub" href="https://github.com/Sealkeeper/us-equity-research-mcp" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+          </div>
+        </div>
+
+        <div class="proof-card accent-rose">
+          <div>
+            <div class="proof-top">
+              <span class="tag t-pink">🎬 AIGC 制片 · Nano Banana · 9:16</span>
+              <span class="proof-status hot">● 12-14 新上线 · 样片可验</span>
+            </div>
+            <h3>🎥 Short-Drama AIGC Character Lookbook</h3>
+            <p>面向短剧与漫剧工业化制片的 AIGC 角色资产样片集：基于 Nano Banana 实出 <code>9:16</code> 竖屏 4 镜头跨场景高一致性角色定妆照，沉淀完整 Prompt 制片规范与图生视频（I2V）运镜参数 SOP。</p>
+            <div class="metric-row">
+              <span class="metric-pill">Nano Banana 9:16 竖屏</span>
+              <span class="metric-pill">4 镜头跨场景角色一致性</span>
+              <span class="metric-pill">Prompt 制片规范</span>
+              <span class="metric-pill">I2V 运镜参数 SOP</span>
+            </div>
+          </div>
+          <div class="proof-actions">
+            <a class="p-btn rose" href="https://sealkeeper.github.io/shortdrama-aigc-lookbook/" target="_blank" rel="noopener">▶ 在线样片画册</a>
+            <a class="p-btn sub" href="https://github.com/Sealkeeper/shortdrama-aigc-lookbook" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+          </div>
+        </div>
       </div>
 
       <div class="proof-grid">
@@ -244,14 +333,14 @@
           <div>
             <div class="proof-top">
               <span class="tag t-green">MCP 协议 · AI Agent 风控金库 · Gno.land</span>
-              <span class="proof-status">● 公网在线 · 36/36 CI</span>
+              <span class="proof-status">● 公网在线 · f109f1a · 36/36 + 4/4</span>
             </div>
             <h3>🛡 SentinelRail v2 · AI Agent 链上风控与 Stdio MCP</h3>
-            <p>解决自主 AI Agent 遭提示词注入盗刷或越权执行的链上策略引擎。内置零依赖 Node.js 22 Stdio MCP Server（4 工具）、双私钥隔离（Owner != Agent）审批队列与 Adena 钱包一键联签。</p>
+            <p>解决自主 AI Agent 遭提示词注入盗刷或越权执行的链上策略引擎（<code>f109f1a</code>）。通过 <code>36/36</code> GnoVM 单测与 <code>4/4</code> MCP 验证，支持双私钥隔离（Owner != Agent）审批队列、Adena 钱包一键联签及 Onyx-1 容灾回落与主网就绪部署。</p>
             <div class="metric-row">
+              <span class="metric-pill">f109f1a · 36/36 GnoVM + 4/4 MCP</span>
               <span class="metric-pill">12 笔真双私钥对抗/治理 TX</span>
-              <span class="metric-pill">36/36 GnoVM 单测</span>
-              <span class="metric-pill">4 工具零依赖 MCP</span>
+              <span class="metric-pill">Onyx-1 容灾回落与主网就绪</span>
             </div>
           </div>
           <div class="proof-actions">
