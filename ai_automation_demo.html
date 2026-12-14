@@ -49,6 +49,20 @@
     .proof-mini-links a { color:var(--blue); text-decoration:none; }
     .proof-mini-links a.live { color:var(--green); }
     .proof-mini-links a:hover { text-decoration:underline; }
+    .proof-voice-banner {
+      background:linear-gradient(135deg,#0d253d,#0a162b);
+      border:1px solid rgba(34,211,238,0.52); border-radius:12px; padding:13px 15px;
+      margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;
+      flex-wrap:wrap; gap:10px; min-width:0;
+    }
+    .proof-voice-banner h3 { font-size:14.5px; font-weight:900; color:#f8fafc; margin-bottom:3px; }
+    .proof-voice-banner p { font-size:12px; color:#cbd5e1; line-height:1.5; }
+    .proof-voice-cta { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .proof-voice-cta a {
+      text-decoration:none; font-size:12px; font-weight:800; padding:7px 12px; border-radius:8px;
+      background:#0891b2; color:#fff; white-space:nowrap;
+    }
+    .proof-voice-cta a.sec { background:#0c172b; border:1px solid #2b4066; color:#93c5fd; }
 
     .grid2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; align-items:start; }
     @media (max-width:900px) { .grid2 { grid-template-columns:minmax(0,1fr); } }
@@ -110,11 +124,22 @@
         <span class="badge">全部 HTTP 200 在线可验 · CI 全绿</span>
       </div>
       <div class="proof-tags">
+        <span class="proof-tag">实时语音 AI / WebSocket / SSE</span>
         <span class="proof-tag">Multi-Agent 自主闭环</span>
         <span class="proof-tag">RAG / Dify / RAGFlow</span>
         <span class="proof-tag">MCP (Stdio &amp; Streamable HTTP)</span>
         <span class="proof-tag">TypeScript / Node.js 22</span>
         <span class="proof-tag">Python / Docker 私有化部署</span>
+      </div>
+      <div class="proof-voice-banner">
+        <div style="min-width:0;flex:1 1 320px;">
+          <h3>🎙 Telnyx ↔ Gemini Live Bridge · 云端实时语音 AI 双向桥接控制台 <span style="color:#22d3ee;font-size:12px;">(12-14 新上线 · 13/13 CI)</span></h3>
+          <p>纯算法 G.711 μ-law 8kHz ↔ Linear16 PCM 16k/24k（SNR 36.48 dB / 0.0062 ms）、is_ai_speaking 防回声锁、12s 看门狗、内存零录音环形缓冲与 72h 脱敏自删</p>
+        </div>
+        <div class="proof-voice-cta">
+          <a href="https://sealkeeper.github.io/telnyx-gemini-live-bridge/" target="_blank" rel="noopener">▶ 在线语音控制台</a>
+          <a class="sec" href="https://github.com/Sealkeeper/telnyx-gemini-live-bridge" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+        </div>
       </div>
       <div class="proof-mini-grid">
         <div class="proof-mini">
@@ -130,7 +155,7 @@
         <div class="proof-mini">
           <div>
             <h3>📈 DeltaPulse</h3>
-            <p>React 19 + TS 实时量化对冲面板 · Devnet 7 笔终局 TX · 3 源预言机 Quorum</p>
+            <p>React 19 + TS 实时量化对冲 · 10 活跃池 $12,988 TVL · 98.9% 方差压降 · 12/12 单测</p>
           </div>
           <div class="proof-mini-links">
             <a class="live" href="https://sealkeeper.github.io/deltapulse-solana-pmamm/" target="_blank" rel="noopener">在线体验 ↗</a>
@@ -140,7 +165,7 @@
         <div class="proof-mini">
           <div>
             <h3>⚡ FiberTap</h3>
-            <p>Node 22 零依赖 HTTP-402 / L402 亚美分 AI/API 计费网关 · HMAC 防重放 · 9/9 CI</p>
+            <p>Node 22 HTTP-402/L402 计费网关 · 实链 Pudge RPC #23.38M · 162.45M CKB TVL · 13/13 CI</p>
           </div>
           <div class="proof-mini-links">
             <a class="live" href="https://sealkeeper.github.io/fibertap-ckb-l402/" target="_blank" rel="noopener">在线体验 ↗</a>
