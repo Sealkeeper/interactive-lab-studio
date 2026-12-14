@@ -43,11 +43,17 @@
       border:1px solid rgba(56,189,248,0.48); border-radius:12px; padding:13px 14px;
       display:flex; flex-direction:column; justify-content:space-between; gap:10px; min-width:0;
     }
+    .proof-flagship.indigo { border-color:rgba(129,140,248,0.52); background:linear-gradient(145deg,#1b1d45,#0a1529); }
+    .proof-flagship.gold { border-color:rgba(251,191,36,0.52); background:linear-gradient(145deg,#2a2110,#0a1529); }
+    .proof-flagship.cyan { border-color:rgba(34,211,238,0.52); background:linear-gradient(145deg,#0d263e,#0a1529); }
     .proof-flagship.teal { border-color:rgba(45,212,191,0.48); background:linear-gradient(145deg,#0d2633,#0a1529); }
     .proof-flagship.rose { border-color:rgba(251,113,133,0.48); background:linear-gradient(145deg,#27152e,#0a1529); }
     .proof-flagship h3 { font-size:14px; font-weight:900; color:#f8fafc; margin-bottom:4px; line-height:1.35; }
     .proof-flagship p { font-size:12px; color:#cbd5e1; line-height:1.5; }
     .proof-flagship-tag { font-size:11px; font-weight:800; color:#38bdf8; margin-bottom:4px; display:block; }
+    .proof-flagship.indigo .proof-flagship-tag { color:#a5b4fc; }
+    .proof-flagship.gold .proof-flagship-tag { color:#fbbf24; }
+    .proof-flagship.cyan .proof-flagship-tag { color:#22d3ee; }
     .proof-flagship.teal .proof-flagship-tag { color:#2dd4bf; }
     .proof-flagship.rose .proof-flagship-tag { color:#fb7185; }
     .proof-mini-grid {
@@ -140,30 +146,63 @@
         <span class="badge">全部 HTTP 200 在线可验 · CI 全绿</span>
       </div>
       <div class="proof-tags">
+        <span class="proof-tag">Sentry SDK 3.1.0 · AI 降本 -99.16%</span>
+        <span class="proof-tag">MoonBit · FIPS SHA-256 审计链</span>
         <span class="proof-tag">Dify 9 节点 DSL / BM25+RRF RAG</span>
-        <span class="proof-tag">Python 3 / SEC EDGAR / Prefect DAG</span>
-        <span class="proof-tag">AIGC 9:16 角色一致性 / I2V SOP</span>
         <span class="proof-tag">实时语音 AI / WebSocket / SSE</span>
-        <span class="proof-tag">MCP (Stdio &amp; Streamable HTTP)</span>
-        <span class="proof-tag">TypeScript / Node.js 22 / Docker 私有化</span>
+        <span class="proof-tag">Python 3 / SEC EDGAR / MCP</span>
+        <span class="proof-tag">Rust Soroban / Gno.land / Node 22</span>
       </div>
       <div class="proof-flagship-grid">
+        <div class="proof-flagship indigo">
+          <div>
+            <span class="proof-flagship-tag">● 12-14 新上线 · Python · CI 49230890748 (19/19)</span>
+            <h3>📡 Sentry Equity Agent Tracing</h3>
+            <p>sentry-sdk 3.1.0 实测 Input Tokens -99.65% / 降本 -99.16% / 延迟 -87.99% / 0% 静默幻觉</p>
+          </div>
+          <div class="proof-mini-links">
+            <a class="live" href="https://github.com/Sealkeeper/sentry-equity-agent-tracing" target="_blank" rel="noopener">▶ 实测与源码 ↗</a>
+            <a href="https://github.com/Sealkeeper/sentry-equity-agent-tracing/actions/runs/49230890748" target="_blank" rel="noopener">CI 19/19 ↗</a>
+          </div>
+        </div>
+        <div class="proof-flagship gold">
+          <div>
+            <span class="proof-flagship-tag">● 12-14 新上线 · 三端 OS CI 49230949595 · 21块/97断言</span>
+            <h3>🛡️ SentinelRail MoonBit v1.0</h3>
+            <p>真编译 JS 策略护栏引擎 + 纯 MoonBit FIPS 180-4 SHA-256 防篡改审计链</p>
+          </div>
+          <div class="proof-mini-links">
+            <a class="live" href="https://sealkeeper.github.io/sentinelrail-moonbit/" target="_blank" rel="noopener">▶ 在线体验 ↗</a>
+            <a href="https://github.com/Sealkeeper/sentinelrail-moonbit" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+          </div>
+        </div>
         <div class="proof-flagship">
           <div>
             <span class="proof-flagship-tag">● 12-14 新上线 · Node 22 TS · 20/20 CI</span>
             <h3>🛒 Commerce RAG &amp; Dify Agent Studio</h3>
-            <p>真实可导入 9 节点 Dify DSL YAML、BM25+RRF 混合检索精准溯源、Prompt Injection 与优惠券防刷双层护栏</p>
+            <p>真实可导入 9 节点 Dify DSL YAML、BM25+RRF 混合检索精准溯源、Prompt Injection 与优惠券防刷护栏</p>
           </div>
           <div class="proof-mini-links">
             <a class="live" href="https://sealkeeper.github.io/commerce-rag-agent-studio/" target="_blank" rel="noopener">▶ 在线体验 ↗</a>
             <a href="https://github.com/Sealkeeper/commerce-rag-agent-studio" target="_blank" rel="noopener">GitHub 源码 ↗</a>
           </div>
         </div>
+        <div class="proof-flagship cyan">
+          <div>
+            <span class="proof-flagship-tag">● 12-14 新上线 · Node 22 TS · 13/13 CI</span>
+            <h3>🎙 Telnyx ↔ Gemini Live Bridge</h3>
+            <p>纯算法 G.711 μ-law ↔ PCM16（SNR 36.48 dB / 0.0062 ms）、防回声锁、12s 看门狗与内存零录音缓冲</p>
+          </div>
+          <div class="proof-mini-links">
+            <a class="live" href="https://sealkeeper.github.io/telnyx-gemini-live-bridge/" target="_blank" rel="noopener">▶ 在线控制台 ↗</a>
+            <a href="https://github.com/Sealkeeper/telnyx-gemini-live-bridge" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+          </div>
+        </div>
         <div class="proof-flagship teal">
           <div>
             <span class="proof-flagship-tag">● 12-14 新上线 · Python 3 · 14/14 CI</span>
             <h3>📑 US Equity Research MCP &amp; Prefect Pipeline</h3>
-            <p>零重依赖无 Key 实采 SEC EDGAR AAPL/NVDA/MSFT/TSLA 财报、Prefect 风格 503 重试幂等缓存 DAG 与 4 工具 Stdio MCP</p>
+            <p>零重依赖无 Key 实采 SEC EDGAR AAPL/NVDA/MSFT/TSLA 财报、Prefect 503 重试幂等 DAG 与 4 工具 MCP</p>
           </div>
           <div class="proof-mini-links">
             <a class="live" href="https://sealkeeper.github.io/us-equity-research-mcp/" target="_blank" rel="noopener">▶ 在线体验 ↗</a>
@@ -184,12 +223,12 @@
       </div>
       <div class="proof-voice-banner">
         <div style="min-width:0;flex:1 1 320px;">
-          <h3>🎙 Telnyx ↔ Gemini Live Bridge · 云端实时语音 AI 双向桥接控制台 <span style="color:#22d3ee;font-size:12px;">(12-14 新上线 · 13/13 CI)</span></h3>
-          <p>纯算法 G.711 μ-law 8kHz ↔ Linear16 PCM 16k/24k（SNR 36.48 dB / 0.0062 ms）、is_ai_speaking 防回声锁、12s 看门狗、内存零录音环形缓冲与 72h 脱敏自删</p>
+          <h3>🛰️ OrbitGuard Soroban · Stellar Rust 智能合约金库与 Node HTTP-402 网关 <span style="color:#22d3ee;font-size:12px;">(12-14 新上线 · CI 49229192094)</span></h3>
+          <p>15/15 Rust Soroban 合约单测 + 10/10 Node HTTP-402 网关单测全绿 · 6 组 Stellar Testnet 真双私钥实链对抗 TX 回执</p>
         </div>
         <div class="proof-voice-cta">
-          <a href="https://sealkeeper.github.io/telnyx-gemini-live-bridge/" target="_blank" rel="noopener">▶ 在线语音控制台</a>
-          <a class="sec" href="https://github.com/Sealkeeper/telnyx-gemini-live-bridge" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+          <a href="https://sealkeeper.github.io/orbitguard-stellar-soroban/" target="_blank" rel="noopener">▶ 在线交互驾驶舱</a>
+          <a class="sec" href="https://github.com/Sealkeeper/orbitguard-stellar-soroban" target="_blank" rel="noopener">GitHub 源码 ↗</a>
         </div>
       </div>
       <div class="proof-mini-grid">

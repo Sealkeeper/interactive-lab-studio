@@ -84,6 +84,16 @@
       min-width: 0; transition: transform 0.2s, border-color 0.2s;
     }
     .proof-card:hover { transform: translateY(-3px); border-color: #38bdf8; }
+    .proof-card.accent-indigo {
+      border: 1.5px solid rgba(129,140,248,0.62);
+      background: linear-gradient(145deg, #1b1e48 0%, #121c38 58%, #0e182d 100%);
+      box-shadow: 0 12px 30px rgba(99,102,241,0.16);
+    }
+    .proof-card.accent-gold {
+      border: 1.5px solid rgba(251,191,36,0.58);
+      background: linear-gradient(145deg, #2b2110 0%, #141c33 58%, #0e182d 100%);
+      box-shadow: 0 12px 30px rgba(245,158,11,0.15);
+    }
     .proof-card.accent-sky {
       border: 1.5px solid rgba(56,189,248,0.62);
       background: linear-gradient(145deg, #102644 0%, #111f38 58%, #0e182d 100%);
@@ -99,6 +109,11 @@
       background: linear-gradient(145deg, #2b1530 0%, #151c35 58%, #0e182d 100%);
       box-shadow: 0 12px 30px rgba(244,63,94,0.14);
     }
+    .proof-card.accent-voice {
+      border: 1.5px solid rgba(34,211,238,0.62);
+      background: linear-gradient(145deg, #0e2840 0%, #101e36 58%, #0e182d 100%);
+      box-shadow: 0 12px 30px rgba(6,182,212,0.15);
+    }
     .proof-card.accent-emerald { border-color: rgba(52,211,153,0.45); }
     .proof-card.accent-blue { border-color: rgba(56,189,248,0.45); }
     .proof-card.accent-amber { border-color: rgba(251,191,36,0.45); }
@@ -109,6 +124,15 @@
       background: linear-gradient(135deg, #102a46 0%, #13213c 55%, #0f1a30 100%);
       box-shadow: 0 14px 36px rgba(6,182,212,0.16);
     }
+    .proof-group-label {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin: 8px 0 14px; padding: 8px 14px; border-radius: 10px;
+      background: rgba(15,23,42,0.75); border: 1px solid #243657;
+      font-size: 13px; font-weight: 800; color: #e2e8f0;
+    }
+    .proof-group-label span.sub { font-size: 12px; font-weight: 600; color: #94a3b8; }
+    .p-btn.indigo { background: linear-gradient(90deg, #4f46e5, #6366f1); }
+    .p-btn.gold { background: linear-gradient(90deg, #d97706, #ea580c); }
     .proof-status.hot {
       background: rgba(34,211,238,0.18); color: #22d3ee; border: 1px solid rgba(34,211,238,0.5);
     }
@@ -212,9 +236,9 @@
 <body>
   <div class="hero">
     <div class="wrap">
-      <div class="pill">企业 RAG &amp; Dify / 金融投研 MCP / AIGC 漫剧制片 / 实时语音 AI / Docker 私有化落地 · 支持远程兼职与按里程碑交付 · 100% 公网成品可验</div>
+      <div class="pill">AI 可观测性与降本 / 系统工程 / 企业 RAG &amp; Dify / 实时语音 AI / 金融投研 MCP / 安全协议 · 远程兼职与按里程碑交付 · 100% 公网可验</div>
       <h1>帮技术团队、创业公司与中小商家<br/>快速落地<span>可验货的 AI Agent 与全栈自动化</span></h1>
-      <p class="hero-sub">专注高 ROI 敏捷工程交付：<b>企业电商 RAG &amp; Dify 9 节点 DSL 工作流</b>、<b>SEC EDGAR 美股财报投研 MCP &amp; Python Prefect 流水线</b>、<b>AIGC 9:16 角色一致性漫剧制片 SOP</b>、<b>实时语音 AI 双向桥接（WebSocket / G.711↔PCM16）</b>、<b>Multi-Agent 自主工作流</b>与<b>Docker 自动 HTTPS 私有化部署</b>；同步提供飞书自动化看板与单文件交互课件。全部案例公网在线可交互，拒绝外包公司冗长扯皮。</p>
+      <p class="hero-sub">专注高 ROI 敏捷工程交付：<b>Sentry AI Agent 链路追踪与降本（实测 Token -99.65% / 降本 -99.16%）</b>、<b>MoonBit 纯算法安全策略与 SHA-256 审计引擎</b>、<b>企业电商 RAG &amp; Dify 9 节点 DSL 工作流</b>、<b>实时语音 AI 双向桥接（G.711↔PCM16）</b>、<b>SEC EDGAR 投研 MCP</b> 与 <b>Rust Soroban / Gno.land 链上风控</b>。全部案例满绿 CI、公网在线可验，拒绝外包冗长扯皮。</p>
       <div class="cta-row">
         <a class="cta primary" href="#engineering-proof">🔍 查看 2026-12 公网工程实证</a>
         <a class="cta secondary" href="./ai_automation_demo.html">⚙ Dify / 飞书 / 上线报价测算台</a>
@@ -233,15 +257,62 @@
 
       <div class="stack-bar">
         <span class="stack-chip emerald">✓ 支持远程兼职 / 周结 / 按里程碑验收</span>
+        <span class="stack-chip">Sentry SDK 3.1.0 / AI 降本观测</span>
+        <span class="stack-chip">MoonBit / FIPS 180-4 SHA-256</span>
         <span class="stack-chip">Dify 9 节点 DSL / BM25+RRF RAG</span>
-        <span class="stack-chip">Python 3 / SEC EDGAR / Prefect DAG</span>
-        <span class="stack-chip">AIGC 9:16 角色一致性 / I2V SOP</span>
         <span class="stack-chip">实时语音 AI / WebSocket / SSE</span>
-        <span class="stack-chip">MCP 协议 (Stdio &amp; HTTP)</span>
-        <span class="stack-chip">TypeScript / Node.js 22 / Docker 私有化</span>
+        <span class="stack-chip">Python 3 / SEC EDGAR / MCP</span>
+        <span class="stack-chip">Rust Soroban / Gno.land / Node 22</span>
+      </div>
+
+      <div class="proof-group-label">
+        <span>🏢 纯企业级 AI Agent、可观测性与系统工程旗舰（非 Web3 · 前排优先展示）</span>
+        <span class="sub">Sentry AI 降本 · MoonBit 安全策略引擎 · Dify 电商 RAG · 实时语音 AI · 美股投研 MCP · AIGC 漫剧</span>
       </div>
 
       <div class="flagship-grid">
+        <div class="proof-card accent-indigo">
+          <div>
+            <div class="proof-top">
+              <span class="tag t-purple">🔭 AI 可观测与降本 · Python · sentry-sdk 3.1.0</span>
+              <span class="proof-status hot">● 12-14 新上线 · 19/19 CI</span>
+            </div>
+            <h3>📡 Sentry Equity Agent Tracing</h3>
+            <p>生产级 AI 投研 Agent 链路追踪与 Token 治理引擎（CI <code>49230890748</code>）：基于 <code>sentry-sdk 3.1.0</code> 自定义 AI Span 与严格引用校验，实测 Input Tokens 降 <code>-99.65%</code>、推理降本 <code>-99.16%</code>、端到端延迟降 <code>-87.99%</code>，实现 <code>0%</code> 静默幻觉。</p>
+            <div class="metric-row">
+              <span class="metric-pill">Input Tokens -99.65%</span>
+              <span class="metric-pill">推理降本 -99.16%</span>
+              <span class="metric-pill">延迟 -87.99% · 0% 幻觉</span>
+              <span class="metric-pill">CI 49230890748 · 19/19 PASS</span>
+            </div>
+          </div>
+          <div class="proof-actions">
+            <a class="p-btn indigo" href="https://github.com/Sealkeeper/sentry-equity-agent-tracing" target="_blank" rel="noopener">▶ 查看降本实测与源码 ↗</a>
+            <a class="p-btn sub" href="https://github.com/Sealkeeper/sentry-equity-agent-tracing/actions/runs/49230890748" target="_blank" rel="noopener">CI 19/19 ↗</a>
+          </div>
+        </div>
+
+        <div class="proof-card accent-gold">
+          <div>
+            <div class="proof-top">
+              <span class="tag t-amber">⚙ 系统工程 · MoonBit + 编译 JS · 三端 OS CI</span>
+              <span class="proof-status hot">● 12-14 新上线 · 21块/97断言</span>
+            </div>
+            <h3>🛡️ SentinelRail MoonBit v1.0</h3>
+            <p>AI Agent 策略护栏与防篡改审计系统引擎（三端 OS CI <code>49230949595</code>）：MoonBit 真编译零依赖 JS 引擎直跑浏览器，内置纯 MoonBit 实现的 <code>FIPS 180-4 SHA-256</code> 哈希审计链，通过 <code>21</code> 个测试块 / <code>97</code> 项断言全绿验收。</p>
+            <div class="metric-row">
+              <span class="metric-pill">三端 OS CI 49230949595</span>
+              <span class="metric-pill">21 测试块 / 97 断言全绿</span>
+              <span class="metric-pill">真编译 JS 引擎在线运行</span>
+              <span class="metric-pill">纯 MoonBit FIPS SHA-256 审计链</span>
+            </div>
+          </div>
+          <div class="proof-actions">
+            <a class="p-btn gold" href="https://sealkeeper.github.io/sentinelrail-moonbit/" target="_blank" rel="noopener">▶ 在线真编译体验台</a>
+            <a class="p-btn sub" href="https://github.com/Sealkeeper/sentinelrail-moonbit" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+          </div>
+        </div>
+
         <div class="proof-card accent-sky">
           <div>
             <div class="proof-top">
@@ -260,6 +331,27 @@
           <div class="proof-actions">
             <a class="p-btn" href="https://sealkeeper.github.io/commerce-rag-agent-studio/" target="_blank" rel="noopener">▶ 在线 RAG 体验台</a>
             <a class="p-btn sub" href="https://github.com/Sealkeeper/commerce-rag-agent-studio" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+          </div>
+        </div>
+
+        <div class="proof-card accent-voice">
+          <div>
+            <div class="proof-top">
+              <span class="tag t-blue">🎙 实时语音 AI · Node 22 TS · WebSocket</span>
+              <span class="proof-status hot">● 12-14 新上线 · 13/13 CI</span>
+            </div>
+            <h3>🎙 Telnyx ↔ Gemini Live Bridge</h3>
+            <p>零 <code>ffmpeg</code> 双向电话与 LLM 实时语音桥接：纯算法 ITU-T <code>G.711 μ-law (8kHz) ↔ PCM16 (16k/24k)</code> 编解码重采样，内置 <code>is_ai_speaking</code> 半双工防回声锁（350ms）、<code>12s</code> 看门狗熔断与 <code>64KB</code> 内存零录音环形缓冲。</p>
+            <div class="metric-row">
+              <span class="metric-pill">SNR 36.48 dB · 0.0062 ms/帧</span>
+              <span class="metric-pill">is_ai_speaking 防回声锁</span>
+              <span class="metric-pill">12s 看门狗 + 72h 脱敏自删</span>
+              <span class="metric-pill">13/13 单测与 E2E 全绿</span>
+            </div>
+          </div>
+          <div class="proof-actions">
+            <a class="p-btn cyan" href="https://sealkeeper.github.io/telnyx-gemini-live-bridge/" target="_blank" rel="noopener">▶ 在线语音控制台</a>
+            <a class="p-btn sub" href="https://github.com/Sealkeeper/telnyx-gemini-live-bridge" target="_blank" rel="noopener">GitHub 源码 ↗</a>
           </div>
         </div>
 
@@ -306,26 +398,31 @@
         </div>
       </div>
 
+      <div class="proof-group-label">
+        <span>🛡️ 链上安全金库、量化对冲与微支付协议旗舰（实链 TX + 满绿 CI）</span>
+        <span class="sub">Stellar Soroban · Gno.land · Solana pm-AMM · Nervos Fiber HTTP-402 · Autonomous Agent</span>
+      </div>
+
       <div class="proof-grid">
         <div class="proof-card accent-cyan">
           <div>
             <div class="proof-top">
-              <span class="tag t-blue">🎙 实时语音 AI · Node 22 / TypeScript · WebSocket 双向桥接</span>
-              <span class="proof-status hot">● 2026-12-14 新上线 · 13/13 CI 全绿</span>
+              <span class="tag t-blue">🪐 Stellar Soroban Rust · Node HTTP-402 网关 · 双私钥实链对抗</span>
+              <span class="proof-status hot">● 12-14 新上线 · 15/15 Rust + 10/10 Node CI</span>
             </div>
-            <h3>🎙 Telnyx ↔ Gemini Live Bridge · 云端实时语音 AI 双向桥接控制台</h3>
-            <p>面向实时语音同传、语音客服与流式对话 Agent 的零 <code>ffmpeg</code> 生产级全栈桥接：纯算法实现 ITU-T <code>G.711 μ-law (8kHz) ↔ Linear16 PCM (16k/24kHz)</code> 双向编解码与抗混叠重采样，内置 <code>is_ai_speaking</code> 半双工防回声锁（350ms 尾音窗）、<code>12s</code> 看门狗熔断、<code>64KB</code> 纯内存零录音环形缓冲、<code>72h</code> 脱敏自删及 Stripe/微信 Webhook 骨架。</p>
+            <h3>🛰️ OrbitGuard Soroban · AI Agent 链上金库与 HTTP-402 按次支付网关</h3>
+            <p>基于 Stellar Soroban Rust 智能合约与 Node HTTP-402 微支付网关的 AI Agent 资金防火墙（CI <code>49229192094</code>）：完成 <code>6</code> 组 Stellar Testnet 真双私钥实链对抗交易回执，覆盖限额熔断、白名单拦截与越权防御，通过 <code>15/15</code> Rust Soroban 合约单测与 <code>10/10</code> Node 402 网关单测。</p>
             <div class="metric-row">
-              <span class="metric-pill">SNR 36.48 dB · 0.0062 ms/帧</span>
-              <span class="metric-pill">is_ai_speaking 防回声锁</span>
-              <span class="metric-pill">12s 看门狗防失控计费</span>
-              <span class="metric-pill">内存零录音 + 72h 脱敏自删</span>
-              <span class="metric-pill">13/13 单测与 E2E 全绿</span>
+              <span class="metric-pill">CI 49229192094 · 15/15 Rust + 10/10 Node</span>
+              <span class="metric-pill">6 组 Testnet 双私钥实链对抗 TX</span>
+              <span class="metric-pill">HTTP-402 按次微支付网关</span>
+              <span class="metric-pill">Stellar Soroban 链上策略熔断</span>
             </div>
           </div>
           <div class="proof-actions">
-            <a class="p-btn cyan" href="https://sealkeeper.github.io/telnyx-gemini-live-bridge/" target="_blank" rel="noopener">▶ 在线交互语音控制台</a>
-            <a class="p-btn sub" href="https://github.com/Sealkeeper/telnyx-gemini-live-bridge" target="_blank" rel="noopener">GitHub 源码 (TS / Docker) ↗</a>
+            <a class="p-btn cyan" href="https://sealkeeper.github.io/orbitguard-stellar-soroban/" target="_blank" rel="noopener">▶ 在线交互驾驶舱</a>
+            <a class="p-btn sub" href="https://github.com/Sealkeeper/orbitguard-stellar-soroban" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+            <a class="p-btn sub" href="https://github.com/Sealkeeper/orbitguard-stellar-soroban/actions/runs/49229192094" target="_blank" rel="noopener">CI 25/25 ↗</a>
           </div>
         </div>
 
